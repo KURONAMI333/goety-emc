@@ -216,13 +216,18 @@ INFUSE_TYPES = {
 }
 
 
-def load_conversions(jar: str) -> tuple[list[dict], list[str]]:
-    """Read non-vanilla recipes from the host jar. Returns (conversions, skipped)."""
+def load_conversions(jar: str, prefix: str) -> tuple[list[dict], list[str]]:
+    """Read non-vanilla recipes from the host jar. Returns (conversions, skipped).
+
+    prefix is "data/goety/recipe/" on NeoForge 1.21.1 (c: tags) and
+    "data/goety/recipes/" on Forge 1.20.1 (forge: tags). The 1.21.1 jar
+    ships both directories; each cell reads only its own one.
+    """
     convs: list[dict] = []
     skipped: list[str] = []
     with zipfile.ZipFile(jar) as z:
         for name in z.namelist():
-            if not (name.startswith("data/goety/recipe") and name.endswith(".json")):
+            if not (name.startswith(prefix) and name.endswith(".json")):
                 continue
             try:
                 doc = json.loads(z.read(name))
@@ -392,8 +397,8 @@ def main() -> None:
         if not os.path.isfile(jar):
             print(f"missing host jar {jar} (see BRIEF_goety.md)")
             sys.exit(1)
-    convs_nf, skip_nf = load_conversions(JAR_NF)
-    convs_forge, skip_forge = load_conversions(JAR_FORGE)
+    convs_nf, skip_nf = load_conversions(JAR_NF, "data/goety/recipe/")
+    convs_forge, skip_forge = load_conversions(JAR_FORGE, "data/goety/recipes/")
     errors = check(convs_nf, convs_forge)
     if errors:
         print("\n".join(errors))
