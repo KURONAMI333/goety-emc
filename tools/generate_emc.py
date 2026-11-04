@@ -1,208 +1,378 @@
 """Generate the ProjectE custom-conversion JSON for both cells.
 
     NeoForge 1.21.1 (ProjectE PE1.1.0):
-        src/main/resources/data/biomes_o_plenty_emc/pe_custom_conversions/biomes_o_plenty_emc.json
+        src/main/resources/data/goety_emc/pe_custom_conversions/goety_emc.json
     Forge 1.20.1 (ProjectE PE1.0.1):
-        forge-1.20.1/src/data/biomes_o_plenty_emc/pe_custom_conversions/biomes_o_plenty_emc.json
+        forge-1.20.1/src/data/goety_emc/pe_custom_conversions/goety_emc.json
 
-The value table below is the single source for both cells. NF_ONLY ids are written to the
-NeoForge file only; FORGE_ONLY ids to the Forge file only. Ids were taken from the release
-jars (BiomesOPlenty-neoforge-1.21.1-21.1.0.14 and BiomesOPlenty-forge-1.20.1-19.0.0.96)
-with kuronami-mods/tools/emc_survey.py.
+Ids were taken from the release jars (goety-3.2.2, goety-2.5.60.3) with
+kuronami-mods/tools/emc_survey.py (goety_1211: PRIM 126 / INFUSE 223 / ? 74;
+goety_1201: PRIM 131 / INFUSE 216 / ? 63).
 
-Only primitives are written here: items with no recipe (loot, plants, structure stone).
-Everything crafted from them -- planks, stairs, slabs, doors, boats, signs, the wood
-families, the sandstone families, salt and brimstone blocks, tools and armour -- is derived
-by ProjectE. Values follow the vanilla item each primitive stands in for, and every
-primitive that a BoP recipe turns into a vanilla item is priced so that recipe cannot lower
-the vanilla value (white_dye, magenta_dye, red_dye, brown_dye, green_dye, rabbit stew,
-mossy stone bricks, tnt, wheat seeds).
+Only primitives + needed seeds are written as values.before: items with no
+(non-vanilla) recipe whose value ProjectE cannot derive. Everything crafted
+from them via vanilla recipes is derived by ProjectE. Non-vanilla products
+(goety:ritual / goety:cursed_infuser_recipes / goety:cauldron / goety:brazier)
+are transcribed as groups conversions from the jars' recipe files (Powah model:
+every output equals the sum of its ingredients, so no route can print).
 
-Already valued by ProjectE through a vanilla tag, so NOT written here: the 24 log ids
-(#minecraft:logs = 32; BoP adds its log types to #minecraft:logs_that_burn and
-#minecraft:overworld_natural_logs), the leaves, the saplings, the flowers
-(#minecraft:small_flowers = 16, #minecraft:tall_flowers = 32) and glowshroom / toadstool
-(ProjectE's mushroom tag value 32; #c:mushrooms on 1.21.1). The baseline server dump
-(add-on absent) shows each of them already carrying a value; the dump evidence is recorded
-in VALUE_DECISION.md.
+Already-valued ids (60 on 1.21.1, 69 on 1.20.1) are left unwritten: they
+already carry a value via vanilla tags (#minecraft:logs etc.). The full list
+is recorded in VALUE_DECISION.md.
 
-Deliberately NOT valued (no line below):
-- webbing: drops only to shears, one item per covered face (like glow lichen), and has no
-  vanilla item to price it against; hanging_cobweb (cobweb, 12) carries the web value.
-- cattail: one cattail makes 2 brown_dye, so brown_dye (64) survives only if cattail is at
-  least 128; a swamp plant at 128 is not defensible, so it is left without EMC.
-- small_rose_quartz_bud / medium_rose_quartz_bud / large_rose_quartz_bud /
-  rose_quartz_cluster: generated in the world only (BoP has no budding block for them).
-  ProjectE leaves the matching vanilla amethyst buds and cluster unvalued, so these follow
-  it; rose_quartz_chunk carries the value.
-- glowshroom_block / toadstool_block: bone meal on a glowshroom or toadstool grows a huge
-  mushroom of 8-9 cap blocks, and silk touch collects them, so any value prints EMC.
-  ProjectE leaves the vanilla mushroom blocks unvalued for the same reason.
-- bop_icon: creative-only logo item with no survival source in the jar.
+Deliberately NOT valued:
+- GEAR (39/41 ids: tools/weapons/armour incl. cursed knight/paladin, dark,
+  black iron sets): stateful items; skipped like Hexerei's witch armour.
+  If the player can craft them from EMC materials via vanilla recipes
+  ProjectE derives the value automatically.
+- ORE_BLOCK goety:jade_ore: the drop (goety:jade) carries the value instead.
+- SKIP (spawn eggs, buckets, technical): no survival EMC.
+- '?' ids that are never an ingredient/activation of any transcription
+  (doors, lanterns, directed blocks, unused discs, bottles etc.): evidence-
+  free, unvalued per the Hexerei rule.
+- The 4 alternate recipes requiring another mod
+  (bosses_of_mass_destruction:void_thorn / ancient_anima,
+  twilightforest:fortification_scepter, cataclysm:monstrous_horn):
+  not transcribed whole (their base recipes produce the same output). The
+  output still gets a conversion from its base recipe.
 
 Usage: python3 tools/generate_emc.py [--check]
+Requires: /tmp/emc_four_jars/goety-3.2.2.jar (re-fetch per BRIEF_goety.md if missing)
 """
 
 import argparse
 import json
 import os
 import sys
+import zipfile
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
-MODID = "biomes_o_plenty_emc"
+MODID = "goety_emc"
 REL = os.path.join("data", MODID, "pe_custom_conversions", f"{MODID}.json")
 OUT_NF = os.path.join(ROOT, "src", "main", "resources", REL)
 OUT_FORGE = os.path.join(ROOT, "forge-1.20.1", "src", REL)
+
+JAR_NF = "/tmp/emc_four_jars/goety-3.2.2.jar"
+JAR_FORGE = "/tmp/emc_four_jars/goety-2.5.60.3.jar"
 
 NF_ONLY = "nf"  # written to the NeoForge 1.21.1 file only
 FORGE_ONLY = "forge"  # written to the Forge 1.20.1 file only
 
 # (suffix, emc, cells, reason). cells: None = both, NF_ONLY = 1.21.1 only,
-# FORGE_ONLY = 1.20.1 only.
+# FORGE_ONLY = 1.20.1 only. First-pass coarse values on vanilla anchors
+# (ProjectE defaults.json: coin/stone 1, basalt 4, clay 16, vine 8, stone
+# block 32, emerald/diamond derived high, disc/nametag 192). Estimate
+# reasons are marked ESTIMATE in VALUE_DECISION.md.
 VALUES = [
-    # Wood is NOT listed. On both cells Biomes O' Plenty adds its log types to
-    # #minecraft:logs_that_burn and #minecraft:overworld_natural_logs, so ProjectE's
-    # #minecraft:logs value (32) already reaches all 24 logs (12 types + stripped) and
-    # derives planks/wood/stairs from them. The baseline server dump (add-on absent)
-    # shows every one of them at 32. Writing them again would only restate tag values.
-    # Sand. vanilla sand is 1; the BoP tnt recipe (5 gunpowder + 4 sand) then still derives
-    # 964, the same value the vanilla recipe gives, so tnt never moves.
-    ("black_sand", 1, None, "vanilla sand (1); tnt stays at 964"),
-    ("orange_sand", 1, None, "vanilla sand (1); tnt stays at 964"),
-    ("white_sand", 1, None, "vanilla sand (1); tnt stays at 964"),
-    # Rock and structure stone
-    ("brimstone", 4, None, "nether rock band (basalt/tuff 4); bricks, bud and cluster derive"),
-    ("dried_salt", 4, None, "salt crust, gravel/flint band (4)"),
-    ("thermal_calcite", 32, None, "calcite (32)"),
-    ("thermal_calcite_vent", 32, None, "calcite (32); vent variant of the same stone"),
-    ("unmapped_end_stone", 1, None, "end_stone (1); 4 end_stone + a null bucket -> 4 of these"),
-    # Blocks
-    ("origin_grass_block", 1, None,
-     "vanilla grass_block (1); it spreads onto dirt like grass, so it must not sit above dirt"),
-    ("glowing_moss_block", 12, None, "moss_block (12)"),
-    ("glowing_moss_carpet", 8, None, "vanilla moss_carpet (8); no BoP recipe makes it"),
-    ("flesh", 16, None,
-     "4 rotten_flesh (32) + blood bucket -> 1 costs 128; 16 keeps the craft a loss and "
-     "stays below rotten_flesh so the block never prints"),
-    ("porous_flesh", 16, None, "flesh variant, mined only"),
-    ("null_block", 16, None, "silk-touch only decorative block"),
-    ("anomaly", 16, None, "silk-touch only decorative block"),
-    ("spider_egg", 16, None, "silk-touch only decorative block"),
-    ("wispjelly", 16, None, "silk-touch only decorative block"),
-    ("barnacles", 16, None, "silk-touch only, pickaxe"),
-    ("pus_bubble", 16, None, "silk-touch only decorative block"),
-    ("hanging_cobweb", 12, None, "cobweb (12); always drops one"),
-    ("rose_quartz_chunk", 32, None, "amethyst shard (32)"),
-    # Plants. glowshroom and toadstool are NOT listed: ProjectE's mushroom tag value (32)
-    # already covers both on 1.21.1 and 1.20.1 (verified in the baseline server dump).
-    # Restating them adds nothing and risks a mapper-time warning.
-    ("clover", 4, None, "vanilla pink_petals (4); the same 1-4 petal shears loot"),
-    ("white_petals", 16, None,
-     "one white_petals makes one white_dye (16), so the flower cannot be cheaper"),
-    ("wildflower", 10, None, "one wildflower makes one magenta_dye (10)"),
-    ("waterlily", 16, None, "one waterlily makes one red_dye (16); lily pad band"),
-    ("huge_lily_pad", 16, None, "vanilla lily pad (16)"),
-    ("sprout", 16, None, "without silk drops wheat_seeds (16)"),
-    ("tiny_cactus", 8, None, "smelts into green_dye (8)"),
-    ("enderphyte", 1, None, "plant band (1); algal_end_stone input"),
-    ("eyebulb", 8, None, "two-block plant, drops one"),
-    ("huge_clover_petal", 2, None, "grass/petal band; BoP compost chance 0.5 would otherwise make bone meal"
-     " cheaper than the vanilla leaf/grass route (1 x 21 = 21), so 2 x 13 = 26)"),
-    ("dead_branch", 8, None, "without shears drops up to 2 sticks (4 each)"),
-    ("barley", 2, None, "grass/petal band; BoP compost chance 0.5 would otherwise make bone meal"
-     " cheaper than the vanilla leaf/grass route (1 x 21 = 21), so 2 x 13 = 26)"),
-    ("bramble", 1, None, "bush band (1)"),
-    ("bramble_leaves", 1, None, "leaves (1)"),
-    ("bush", 2, None, "grass/petal band; BoP compost chance 0.5 would otherwise make bone meal"
-     " cheaper than the vanilla leaf/grass route (1 x 21 = 21), so 2 x 13 = 26)"),
-    ("dead_grass", 2, None, "grass/petal band; BoP compost chance 0.5 would otherwise make bone meal"
-     " cheaper than the vanilla leaf/grass route (1 x 21 = 21), so 2 x 13 = 26)"),
-    ("desert_grass", 2, None, "grass/petal band; BoP compost chance 0.5 would otherwise make bone meal"
-     " cheaper than the vanilla leaf/grass route (1 x 21 = 21), so 2 x 13 = 26)"),
-    ("dune_grass", 2, None, "grass/petal band; BoP compost chance 0.5 would otherwise make bone meal"
-     " cheaper than the vanilla leaf/grass route (1 x 21 = 21), so 2 x 13 = 26)"),
-    ("high_grass", 2, None, "grass/petal band; BoP compost chance 0.5 would otherwise make bone meal"
-     " cheaper than the vanilla leaf/grass route (1 x 21 = 21), so 2 x 13 = 26)"),
-    ("hair", 1, None, "grass band (1)"),
-    ("null_leaves", 1, None, "leaves (1)"),
-    ("null_plant", 1, None, "grass band (1)"),
-    ("reed", 2, None, "grass/petal band; BoP compost chance 0.5 would otherwise make bone meal"
-     " cheaper than the vanilla leaf/grass route (1 x 21 = 21), so 2 x 13 = 26)"),
-    ("sea_oats", 1, None, "grass band (1)"),
-    ("tundra_shrub", 2, None, "grass/petal band; BoP compost chance 0.5 would otherwise make bone meal"
-     " cheaper than the vanilla leaf/grass route (1 x 21 = 21), so 2 x 13 = 26)"),
-    ("watergrass", 2, None, "grass/petal band; BoP compost chance 0.5 would otherwise make bone meal"
-     " cheaper than the vanilla leaf/grass route (1 x 21 = 21), so 2 x 13 = 26)"),
-    # Vines
-    ("flesh_tendons", 8, None, "vine (8)"),
-    ("glowworm_silk", 32, None,
-     "hanging silk strand; also a BoP armour trim material, so it prices like the"
-     " plant-fibre trim tier (sugar cane 32) rather than a plain vine (8)"),
-    ("lumaloop", 8, None, "hanging vine (8)"),
-    ("spanish_moss", 8, None, "vine (8)"),
-    ("willow_vine", 8, None, "vine (8); mossy stone bricks from stone bricks stay 9"),
-    # Music disc: the all-biomes advancement reward, so it is obtainable in survival.
-    # PE1.1.0 has no #minecraft:music_discs value; PE1.0.1 has (2048), hence NeoForge only.
-    ("music_disc_wanderer", 2048, NF_ONLY, "ProjectE disc band (2048)"),
-    # 1.20.1 only: the recipe is 3 piles -> 3 piles (self-referential), so ProjectE cannot
-    # derive it. 1.21.1 reads 3 leaves -> 3 piles and derives 1 on its own.
-    ("orange_maple_leaf_pile", 1, FORGE_ONLY,
-     "3 leaves -> 3 piles cannot be derived from the 1.20.1 self-referential recipe"),
-    ("red_maple_leaf_pile", 1, FORGE_ONLY,
-     "3 leaves -> 3 piles cannot be derived from the 1.20.1 self-referential recipe"),
-    ("yellow_maple_leaf_pile", 1, FORGE_ONLY,
-     "3 leaves -> 3 piles cannot be derived from the 1.20.1 self-referential recipe"),
+    # Plants, grasses and fungus (loot / mined self-drop).
+    ("berserk_fungus", 16, None, "barter loot food (16) ESTIMATE"),
+    ("chorus_blossom_vines", 8, None, "vine band (8)"),
+    ("chorus_blossom_vines_pruned", 8, None, "vine band (8)"),
+    ("chorus_fern", 1, None, "plant band (1)"),
+    ("chorus_fern_sprout", 1, None, "plant band (1)"),
+    ("chorus_sprout", 1, None, "plant band (1)"),
+    ("chorus_stalk", 8, None, "bamboo/stalk band (8) ESTIMATE"),
+    ("chorus_tall_grass", 1, None, "plant band (1)"),
+    ("chorus_vine", 8, None, "vine band (8)"),
+    ("end_grass", 1, None, "plant band (1)"),
+    ("end_grass_sprout", 1, None, "plant band (1)"),
+    ("end_growth_vines", 8, None, "vine band (8)"),
+    ("henbane_flower", 16, None, "small flower band (16)"),
+    ("henbane_seeds", 16, None, "wheat seed band (16)"),
+    ("large_chorus_fern", 1, None, "plant band (1)"),
+    ("large_chorus_stalk", 8, None, "bamboo/stalk band (8) ESTIMATE"),
+    ("nightshade_blossom", 16, None, "small flower band (16)"),
+    ("nightshade_seeds", 16, None, "wheat seed band (16)"),
+    ("sienna_fern", 1, None, "plant band (1)"),
+    ("sienna_grass", 1, None, "plant band (1)"),
+    ("tall_end_grass", 1, None, "plant band (1)"),
+    ("windswept_dead_bush", 1, None, "dead bush band (1)"),
+    ("snap_fungus", 16, None, "mushroom barter loot (16) ESTIMATE"),
+    ("firethorn_berries", 16, None, "berries band (16)"),
+    ("spider_egg", 16, None, "egg band (16) ESTIMATE"),
+    # End stone family.
+    ("cobbled_end_stone", 1, None, "cobble band (1)"),
+    ("cobbled_siltstone", 1, None, "cobble band (1)"),
+    ("end_basalt", 4, None, "basalt band (4)"),
+    ("end_limestone_growth", 4, None, "basalt/stone band (4) ESTIMATE"),
+    ("end_mud", 1, None, "mud/dirt band (1)"),
+    ("end_rock", 1, None, "stone band (1)"),
+    ("end_soil", 1, None, "dirt band (1)"),
+    ("void_major_spread", 4, None, "basalt/stone band (4) ESTIMATE"),
+    # Mined blocks / chests / anvils (self-drops).
+    ("chipped_dark_anvil", 1024, None, "anvil band chipped ESTIMATE"),
+    ("damaged_dark_anvil", 512, None, "anvil band damaged ESTIMATE"),
+    ("crypt_chest", 64, None, "chest band (8 planks = 64)"),
+    ("lofty_chest", 64, None, "chest band (64)"),
+    ("crypt_bookshelf", 128, None, "bookshelf band (128) ESTIMATE"),
+    ("crypt_urn", 16, None, "pot/flowerpot band (16) ESTIMATE"),
+    ("crystal_ball", 256, None, "prismarine shard band (256)"),
+    ("gold_trapdoor", 256, None, "iron trapdoor band (256) ESTIMATE"),
+    ("night_beacon", 4096, None, "beacon band (4096) ESTIMATE"),
+    ("pithos", 16, None, "pot band (16) ESTIMATE"),
+    ("sculptured_statue", 32, None, "stone block band (32)"),
+    ("sculptured_statue_1", 32, None, "stone block band (32)"),
+    ("sculptured_statue_2", 32, None, "stone block band (32)"),
+    ("sculptured_statue_3", 32, None, "stone block band (32)"),
+    ("sculptured_statue_4", 32, None, "stone block band (32)"),
+    ("sculptured_statue_5", 32, None, "stone block band (32)"),
+    ("sculptured_statue_6", 32, None, "stone block band (32)"),
+    ("sculptured_statue_7", 32, None, "stone block band (32)"),
+    ("sculptured_statue_8", 32, None, "stone block band (32)"),
+    ("tall_skull", 32, None, "skull band (32) ESTIMATE"),
+    ("weathered_dark_oak_fence", 32, None, "fence band (32) ESTIMATE"),
+    ("weathered_oak_fence", 32, None, "fence band (32) ESTIMATE"),
+    ("spider_sac", 16, None, "string band raises (16) ESTIMATE"),
+    # Drops / trinkets / loot.
+    ("buried_scroll", 16, None, "paper band (16)"),
+    ("floral_scroll", 16, None, "paper band (16)"),
+    ("front_scroll", 16, None, "paper band (16)"),
+    ("haunting_scroll", 16, None, "paper band (16)"),
+    ("mistral_scroll", 16, None, "paper band (16)"),
+    ("ravaging_scroll", 16, None, "paper band (16)"),
+    ("warred_scroll", 16, None, "paper band (16)"),
+    ("refuse_bottle", 16, None, "bottle band (16)"),
+    ("grave_dust", 16, None, "clay ball band (16) ESTIMATE; ingredient"),
+    ("raging_matter", 64, None, "barter material band (64) ESTIMATE"),
+    ("feet_of_frog", 32, None, "rotten flesh band (32)"),
+    ("venomous_fang", 32, None, "fang/bone fragment (32) ESTIMATE"),
+    ("treasure_pouch", 128, None, "apple band (128) ESTIMATE"),
+    ("withered_manuscript", 32, None, "book band (32)"),
+    ("crypt_key", 128, NF_ONLY, "key band (128) ESTIMATE; 1.21.1 only"),
+    ("gale_key", 128, NF_ONLY, "key band (128) ESTIMATE; 1.21.1 only"),
+    ("ominous_crypt_key", 128, NF_ONLY, "key band (128) ESTIMATE; 1.21.1 only"),
+    ("ominous_gale_key", 128, NF_ONLY, "key band (128) ESTIMATE; 1.21.1 only"),
+    ("void_key", 128, None, "key band (128) ESTIMATE"),
+    ("plushie", 128, None, "apple band (128) ESTIMATE; loot reward"),
+    ("plushie_1", 128, None, "apple band (128) ESTIMATE"),
+    ("plushie_2", 128, None, "apple band (128) ESTIMATE"),
+    ("plushie_3", 128, None, "apple band (128) ESTIMATE"),
+    ("plushie_4", 128, None, "apple band (128) ESTIMATE"),
+    ("plushie_5", 128, None, "apple band (128) ESTIMATE"),
+    ("plushie_6", 128, None, "apple band (128) ESTIMATE"),
+    ("plushie_7", 128, None, "apple band (128) ESTIMATE"),
+    ("plushie_8", 128, None, "apple band (128) ESTIMATE"),
+    ("plushie_9", 128, None, "apple band (128) ESTIMATE"),
+    ("plushie_10", 128, None, "apple band (128) ESTIMATE"),
+    ("plushie_11", 128, None, "apple band (128) ESTIMATE"),
+    ("plushie_12", 128, None, "apple band (128) ESTIMATE"),
+    ("plushie_13", 128, None, "apple band (128) ESTIMATE"),
+    ("plushie_14", 128, None, "apple band (128) ESTIMATE"),
+    ("plushie_15", 128, None, "apple band (128) ESTIMATE"),
+    # Music discs.
+    ("music_disc_vizier", 192, None, "disc band (nametag 192)"),
+    ("music_disc_wither_necromancer", 192, None, "disc band (192)"),
+    ("music_disc_apostle", 192, FORGE_ONLY, "disc band (192); 1.20.1 PRIM, 1.21.1 unvalued"),
+    ("music_disc_crone", 192, FORGE_ONLY, "disc band (192); 1.20.1 PRIM, 1.21.1 unvalued"),
+    ("music_disc_enderman", 192, FORGE_ONLY, "disc band (192); 1.20.1 PRIM, 1.21.1 unvalued"),
+    ("music_disc_heresiarch", 192, FORGE_ONLY, "disc band (192); 1.20.1 PRIM, 1.21.1 unvalued"),
+    ("music_disc_keeper", 192, FORGE_ONLY, "disc band (192); 1.20.1 PRIM, 1.21.1 unvalued"),
+    ("music_disc_rm", 192, FORGE_ONLY, "disc band (192); 1.20.1 PRIM, 1.21.1 unvalued"),
+    ("music_disc_skull_lord", 192, FORGE_ONLY, "disc band (192); 1.20.1 PRIM, 1.21.1 unvalued"),
+    # '?' seeds: items that appear as an INFUSE ingredient or activation.
+    # First-pass coarse values; every number here is an estimate.
+    ("ectoplasm", 256, None, "core ritual reagent ESTIMATE"),
+    ("shadow_essence", 256, None, "core ritual reagent ESTIMATE"),
+    ("spirit_fabric", 64, None, "wool band raises (64) ESTIMATE"),
+    ("unholy_blood", 128, None, "blood band (128) ESTIMATE"),
+    ("void_echo", 1024, None, "echo shard band (1024) ESTIMATE"),
+    ("void_block", 32, None, "stone block band (32) ESTIMATE"),
+    ("void_eye", 512, None, "eye of ender band (512) ESTIMATE"),
+    ("soul_ruby", 256, None, "gem band (256) ESTIMATE"),
+    ("soul_bolt_focus", 256, None, "focus band (256) ESTIMATE"),
+    ("ominous_orb", 128, None, "orb band (128) ESTIMATE"),
+    ("redstone_golem_skull", 32, None, "skull band (32) ESTIMATE"),
+    ("shrouded_blueprint", 128, None, "blueprint band (128) ESTIMATE"),
+    ("crone_hat", 128, None, "witch hat band (128) ESTIMATE"),
+    ("cryptic_eye", 128, None, "eye band (128) ESTIMATE"),
+    ("freezing_lamp", 128, None, "lamp band (128) ESTIMATE"),
+    ("malefic_helm", 512, FORGE_ONLY, "helm band (512) ESTIMATE; 1.20.1 '?'"),
+    ("jade", 512, None, "ore gem band (512) ESTIMATE"),
 ]
 
-# Forge 1.20.1 values that differ from the table, with the reason.
-FORGE_OVERRIDES = {}
+GEAR = {
+    "black_iron_boots", "black_iron_chestplate", "black_iron_helmet",
+    "black_iron_leggings", "blade_of_ender", "bonehead_hammer",
+    "cursed_knight_boots", "cursed_knight_chestplate", "cursed_knight_helmet",
+    "cursed_knight_leggings", "cursed_paladin_boots", "cursed_paladin_chestplate",
+    "cursed_paladin_helmet", "cursed_paladin_leggings", "dark_axe",
+    "dark_boots", "dark_chestplate", "dark_helmet", "dark_hoe",
+    "dark_leggings", "death_scythe", "eerie_pickaxe",
+    "graverobber_shovel", "great_hammer", "hungry_dagger",
+    "hunters_bow", "philosophers_mace", "rampaging_axe",
+}
+
+GROUP_NAME = "goety_ritual"
+GROUP_COMMENT = (
+    "Goety's ritual, cursed infuser, cauldron and brazier recipes, which ProjectE "
+    "cannot derive. Each conversion is transcribed at the sum of its ingredients "
+    "(activation item included, take_with container excluded), so no route here is "
+    "a source of EMC. Alternate recipes requiring another mod are not transcribed."
+)
+
+INFUSE_TYPES = {
+    "goety:ritual", "goety:cursed_infuser_recipes", "goety:cauldron",
+    "goety:brazier",
+}
 
 
-def entries(cell: str) -> list[tuple[str, int]]:
-    rows = [(s, v) for s, v, c, _ in VALUES if c is None or c == cell]
-    if cell == "forge":
-        rows = [(s, FORGE_OVERRIDES.get(s, (v,))[0]) for s, v in rows]
-    return rows
+def load_conversions(jar: str) -> tuple[list[dict], list[str]]:
+    """Read non-vanilla recipes from the host jar. Returns (conversions, skipped)."""
+    convs: list[dict] = []
+    skipped: list[str] = []
+    with zipfile.ZipFile(jar) as z:
+        for name in z.namelist():
+            if not (name.startswith("data/goety/recipe") and name.endswith(".json")):
+                continue
+            try:
+                doc = json.loads(z.read(name))
+            except Exception:
+                continue
+            if doc.get("type") not in INFUSE_TYPES:
+                continue
+            res = doc.get("result")
+            if not res or not isinstance(res, dict):
+                continue
+            out_id = res.get("id") or res.get("item")
+            if not out_id:
+                continue
+            suffix = out_id.split(":", 1)[-1] if ":" in out_id else out_id
+            if out_id.startswith("minecraft:") or suffix in GEAR or suffix == "jade_ore":
+                continue
+            count = res.get("count", 1)
+            ings: list[tuple] = []  # (kind, id, amount)
+            raw = doc.get("ingredients", [])
+            if isinstance(raw, dict):
+                raw = [raw]
+            for x in raw:
+                if not isinstance(x, dict):
+                    continue
+                if "item" in x:
+                    ings.append(("item", x["item"], 1))
+                elif "tag" in x:
+                    ings.append(("tag", x["tag"], 1))
+            ing = doc.get("ingredient")
+            if isinstance(ing, dict):
+                if "item" in ing:
+                    ings.append(("item", ing["item"], 1))
+                elif "tag" in ing:
+                    ings.append(("tag", ing["tag"], 1))
+            act = doc.get("activation_item")
+            if isinstance(act, dict) and "item" in act:
+                ings.append(("item", act["item"], 1))
+            # Skip alternate recipes that need another mod's item.
+            ext = [i for k, i, _ in ings
+                   if k == "item" and i.split(":", 1)[0]
+                   not in ("goety", "minecraft")]
+            if ext:
+                skipped.append(f"{out_id} <- {name.split('/')[-1]} ({ext[0]})")
+                continue
+            agg: dict[tuple, int] = {}
+            for k, i, n in ings:
+                agg[(k, i)] = agg.get((k, i), 0) + n
+            ingredients = sorted(agg.items())
+            convs.append({
+                "output": suffix,
+                "count": int(count),
+                "ingredients": [(k, i, n) for (k, i), n in ingredients],
+                "recipe": name,
+                "type": doc.get("type"),
+            })
+    convs.sort(key=lambda c: (c["output"], c["recipe"]))
+    return convs, skipped
 
 
-def nf_doc() -> dict:
+def nf_doc(convs: list[dict]) -> dict:
+    conv = []
+    for c in convs:
+        ingredients = []
+        for kind, ident, amount in c["ingredients"]:
+            if kind == "item":
+                ingredients.append({
+                    "type": "projecte:item", "id": ident, "amount": amount,
+                })
+            else:
+                ingredients.append({
+                    "type": "projecte:item", "tag": ident, "amount": amount,
+                })
+        conv.append({
+            "output": {"type": "projecte:item", "id": f"goety:{c['output']}"},
+            "count": c["count"],
+            "ingredients": ingredients,
+        })
     return {
-        "comment": "EMC for Biomes O' Plenty (NeoForge 1.21.1, ProjectE PE1.1.0). "
-                   "Hand-set primitives only; ProjectE derives the rest from recipes.",
+        "comment": "EMC for Goety (NeoForge 1.21.1, ProjectE PE1.1.0). "
+                   "Hand-set primitives/seeds plus transcribed ritual conversions; "
+                   "ProjectE derives the rest from vanilla recipes.",
         "values": {
             "before": [
-                {"type": "projecte:item", "emc_value": v, "id": f"biomesoplenty:{s}"}
-                for s, v in entries("nf")
-            ]
+                {"type": "projecte:item", "emc_value": v, "id": f"goety:{s}"}
+                for s, v, cell, _ in nf_values()
+            ],
         },
+        "groups": {GROUP_NAME: {"comment": GROUP_COMMENT, "conversions": conv}},
     }
 
 
-def forge_doc() -> dict:
+def forge_doc(convs: list[dict]) -> dict:
+    conv = []
+    for c in convs:
+        ingredients = {}
+        for kind, ident, amount in c["ingredients"]:
+            key = f"#{ident}" if kind == "tag" else ident
+            ingredients[key] = ingredients.get(key, 0) + amount
+        conv.append({
+            "output": f"goety:{c['output']}",
+            "count": c["count"],
+            "ingredients": ingredients,
+        })
     return {
-        "comment": "EMC for Biomes O' Plenty (Forge 1.20.1, ProjectE PE1.0.1). "
-                   "Hand-set primitives only; ProjectE derives the rest from recipes.",
-        "values": {"before": {f"biomesoplenty:{s}": v for s, v in entries("forge")}},
+        "comment": "EMC for Goety (Forge 1.20.1, ProjectE PE1.0.1). "
+                   "Hand-set primitives/seeds plus transcribed ritual conversions; "
+                   "ProjectE derives the rest from vanilla recipes.",
+        "values": {
+            "before": {f"goety:{s}": v for s, v, cell, _ in forge_values()},
+        },
+        "groups": {GROUP_NAME: {"comment": GROUP_COMMENT, "conversions": conv}},
     }
 
 
-def check() -> list[str]:
+def nf_values() -> list[tuple]:
+    return [(s, v, c, r) for s, v, c, r in VALUES
+            if c is None or c == NF_ONLY]
+
+
+def forge_values() -> list[tuple]:
+    return [(s, v, c, r) for s, v, c, r in VALUES
+            if c is None or c == FORGE_ONLY]
+
+
+def check(convs_nf: list[dict], convs_forge: list[dict]) -> list[str]:
     errors = []
-    names = [s for s, *_ in VALUES]
-    if len(names) != len(set(names)):
-        errors.append("duplicate id in VALUES")
-    for s, v, c, why in VALUES:
-        if type(v) is not int or v <= 0:
-            errors.append(f"{s}: value must be a positive int")
-        if c not in (None, NF_ONLY, FORGE_ONLY) or not why:
-            errors.append(f"{s}: bad cell marker or missing reason")
-    forbidden = {
-        "webbing", "cattail", "bop_icon",
-        "small_rose_quartz_bud", "medium_rose_quartz_bud", "large_rose_quartz_bud",
-        "rose_quartz_cluster",
-    }
-    if forbidden & set(names):
-        errors.append(f"excluded ids were valued: {sorted(forbidden & set(names))}")
+    for vals, cell in ((nf_values(), "nf"), (forge_values(), "forge")):
+        names = [s for s, *_ in vals]
+        if len(names) != len(set(names)):
+            errors.append(f"duplicate id in VALUES ({cell})")
+        for s, v, c, why in vals:
+            if type(v) is not int or v <= 0:
+                errors.append(f"{s}: value must be a positive int ({cell})")
+            if not why:
+                errors.append(f"{s}: missing reason ({cell})")
+            if s in GEAR:
+                errors.append(f"{s}: GEAR id valued ({cell})")
+    for convs, vals, cell in ((convs_nf, nf_values(), "nf"),
+                              (convs_forge, forge_values(), "forge")):
+        seeds = {f"goety:{s}" for s, *_ in vals}
+        outs = {f"goety:{c['output']}" for c in convs}
+        overlap = seeds & outs
+        if overlap:
+            errors.append(f"seed also a conversion output ({cell}): {sorted(overlap)}")
+    for convs, cell in ((convs_nf, "nf"), (convs_forge, "forge")):
+        for c in convs:
+            if not c["ingredients"]:
+                errors.append(f"{c['output']}: no ingredients ({cell})")
+            if type(c["count"]) is not int or c["count"] <= 0:
+                errors.append(f"{c['output']}: count must be positive int ({cell})")
     return errors
 
 
@@ -215,22 +385,37 @@ def write(path: str, doc: dict) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--check", action="store_true", help="validate the table, write nothing")
+    ap.add_argument("--check", action="store_true",
+                    help="validate the table, write nothing")
     args = ap.parse_args()
-    errors = check()
+    for jar in (JAR_NF, JAR_FORGE):
+        if not os.path.isfile(jar):
+            print(f"missing host jar {jar} (see BRIEF_goety.md)")
+            sys.exit(1)
+    convs_nf, skip_nf = load_conversions(JAR_NF)
+    convs_forge, skip_forge = load_conversions(JAR_FORGE)
+    errors = check(convs_nf, convs_forge)
     if errors:
         print("\n".join(errors))
         sys.exit(1)
     if args.check:
-        print(f"ok: {len(entries('nf'))} NeoForge ids, {len(entries('forge'))} Forge ids")
+        print(f"ok: {len(nf_values())} NeoForge ids, "
+              f"{len(forge_values())} Forge ids, "
+              f"{len(convs_nf)} NF + {len(convs_forge)} Forge conversions")
+        for s in skip_nf:
+            print(f" skipped NF: {s}")
+        for s in skip_forge:
+            print(f" skipped Forge: {s}")
         return
-    write(OUT_NF, nf_doc())
-    write(OUT_FORGE, forge_doc())
+    write(OUT_NF, nf_doc(convs_nf))
+    write(OUT_FORGE, forge_doc(convs_forge))
     for path in (OUT_NF, OUT_FORGE):
         with open(path, encoding="utf-8") as f:
             json.load(f)
-    print(f"wrote {len(entries('nf'))} ids -> {os.path.relpath(OUT_NF, ROOT)}")
-    print(f"wrote {len(entries('forge'))} ids -> {os.path.relpath(OUT_FORGE, ROOT)}")
+    print(f"wrote {len(nf_values())} ids + {len(convs_nf)} conversions -> "
+          f"{os.path.relpath(OUT_NF, ROOT)}")
+    print(f"wrote {len(forge_values())} ids + {len(convs_forge)} conversions -> "
+          f"{os.path.relpath(OUT_FORGE, ROOT)}")
 
 
 if __name__ == "__main__":
