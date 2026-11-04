@@ -160,15 +160,8 @@ VALUES = [
     ("plushie_14", 128, None, "apple band (128) ESTIMATE"),
     ("plushie_15", 128, None, "apple band (128) ESTIMATE"),
     # Music discs.
-    ("music_disc_vizier", 192, None, "disc band (nametag 192)"),
-    ("music_disc_wither_necromancer", 192, None, "disc band (192)"),
-    ("music_disc_apostle", 192, FORGE_ONLY, "disc band (192); 1.20.1 PRIM, 1.21.1 unvalued"),
-    ("music_disc_crone", 192, FORGE_ONLY, "disc band (192); 1.20.1 PRIM, 1.21.1 unvalued"),
-    ("music_disc_enderman", 192, FORGE_ONLY, "disc band (192); 1.20.1 PRIM, 1.21.1 unvalued"),
-    ("music_disc_heresiarch", 192, FORGE_ONLY, "disc band (192); 1.20.1 PRIM, 1.21.1 unvalued"),
-    ("music_disc_keeper", 192, FORGE_ONLY, "disc band (192); 1.20.1 PRIM, 1.21.1 unvalued"),
-    ("music_disc_rm", 192, FORGE_ONLY, "disc band (192); 1.20.1 PRIM, 1.21.1 unvalued"),
-    ("music_disc_skull_lord", 192, FORGE_ONLY, "disc band (192); 1.20.1 PRIM, 1.21.1 unvalued"),
+    # Music discs are NOT written: ProjectE already values #minecraft:music_discs
+    # (2048) so any hand value would be a double definition (emc_lint A).
     # '?' seeds: items that appear as an INFUSE ingredient or activation.
     # First-pass coarse values; every number here is an estimate.
     ("ectoplasm", 256, None, "core ritual reagent ESTIMATE"),
@@ -243,6 +236,12 @@ def load_conversions(jar: str, prefix: str) -> tuple[list[dict], list[str]]:
                 continue
             suffix = out_id.split(":", 1)[-1] if ":" in out_id else out_id
             if out_id.startswith("minecraft:") or suffix in GEAR or suffix == "jade_ore":
+                continue
+            if out_id.split(":", 1)[0] != "goety":
+                # Cross-mod result (e.g. caverns_and_chasms:rocky_dirt):
+                # ProjectE cannot be expected to price another mod's output
+                # from a data-only add-on, and the id does not exist in the
+                # host jar for verify-values purposes.
                 continue
             count = res.get("count", 1)
             ings: list[tuple] = []  # (kind, id, amount)

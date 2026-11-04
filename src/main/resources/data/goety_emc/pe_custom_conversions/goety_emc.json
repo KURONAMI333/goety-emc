@@ -459,16 +459,6 @@
       },
       {
         "type": "projecte:item",
-        "emc_value": 192,
-        "id": "goety:music_disc_vizier"
-      },
-      {
-        "type": "projecte:item",
-        "emc_value": 192,
-        "id": "goety:music_disc_wither_necromancer"
-      },
-      {
-        "type": "projecte:item",
         "emc_value": 256,
         "id": "goety:ectoplasm"
       },
@@ -7546,20 +7536,6 @@
             {
               "type": "projecte:item",
               "tag": "c:storage_blocks/iron",
-              "amount": 1
-            }
-          ]
-        },
-        {
-          "output": {
-            "type": "projecte:item",
-            "id": "goety:rocky_dirt"
-          },
-          "count": 1,
-          "ingredients": [
-            {
-              "type": "projecte:item",
-              "id": "goety:cobbled_dirt",
               "amount": 1
             }
           ]
