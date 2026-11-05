@@ -24,7 +24,6 @@
       "goety:sienna_grass": 1,
       "goety:tall_end_grass": 1,
       "goety:windswept_dead_bush": 1,
-      "goety:snap_fungus": 16,
       "goety:firethorn_berries": 16,
       "goety:spider_egg": 16,
       "goety:cobbled_end_stone": 1,
@@ -54,17 +53,17 @@
       "goety:sculptured_statue_6": 32,
       "goety:sculptured_statue_7": 32,
       "goety:sculptured_statue_8": 32,
-      "goety:tall_skull": 32,
+      "goety:tall_skull": 256,
       "goety:weathered_dark_oak_fence": 32,
       "goety:weathered_oak_fence": 32,
       "goety:spider_sac": 16,
-      "goety:buried_scroll": 16,
-      "goety:floral_scroll": 16,
-      "goety:front_scroll": 16,
-      "goety:haunting_scroll": 16,
-      "goety:mistral_scroll": 16,
-      "goety:ravaging_scroll": 16,
-      "goety:warred_scroll": 16,
+      "goety:buried_scroll": 96,
+      "goety:floral_scroll": 96,
+      "goety:front_scroll": 96,
+      "goety:haunting_scroll": 96,
+      "goety:mistral_scroll": 96,
+      "goety:ravaging_scroll": 96,
+      "goety:warred_scroll": 96,
       "goety:refuse_bottle": 16,
       "goety:grave_dust": 16,
       "goety:raging_matter": 64,
@@ -149,8 +148,8 @@
           "ingredients": {
             "goety:grave_dust": 1,
             "minecraft:ancient_debris": 1,
-            "#goety:ancient_plants": 1,
-            "#minecraft:decorated_pot_sherds": 1
+            "minecraft:angler_pottery_sherd": 1,
+            "minecraft:torchflower": 1
           }
         },
         {
@@ -159,8 +158,8 @@
           "ingredients": {
             "minecraft:bell": 1,
             "minecraft:chain": 1,
-            "minecraft:goat_horn{instrument:\"minecraft:feel_goat_horn\"}": 1,
-            "#forge:gems/emerald": 1
+            "minecraft:emerald": 1,
+            "minecraft:goat_horn{instrument:\"minecraft:feel_goat_horn\"}": 1
           }
         },
         {
@@ -168,10 +167,10 @@
           "count": 2,
           "ingredients": {
             "goety:empty_focus": 1,
+            "minecraft:acacia_boat": 1,
             "minecraft:minecart": 1,
             "#forge:feathers": 1,
-            "#forge:leather": 1,
-            "#goety:boats": 1
+            "#forge:leather": 1
           }
         },
         {
@@ -208,8 +207,8 @@
           "count": 1,
           "ingredients": {
             "goety:wind_core": 1,
-            "minecraft:fletching_table": 4,
-            "#forge:tools/bows": 4
+            "minecraft:bow": 4,
+            "minecraft:fletching_table": 4
           }
         },
         {
@@ -238,8 +237,8 @@
           "ingredients": {
             "goety:empty_focus": 1,
             "goety:magic_emerald": 1,
+            "minecraft:stone": 4,
             "minecraft:tnt": 1,
-            "#forge:stone": 4,
             "#forge:storage_blocks/amethyst": 2
           }
         },
@@ -261,9 +260,9 @@
             "goety:hunger_core": 1,
             "goety:sculk_devourer": 1,
             "goety:shadow_essence": 4,
+            "minecraft:soul_sand": 1,
             "#forge:obsidian": 1,
-            "#forge:storage_blocks/amethyst": 1,
-            "#minecraft:soul_fire_base_blocks": 1
+            "#forge:storage_blocks/amethyst": 1
           }
         },
         {
@@ -342,8 +341,8 @@
             "goety:corpse_blossom": 1,
             "goety:overgrown_roots": 1,
             "goety:poison_dart_focus": 1,
-            "minecraft:bone_meal": 1,
-            "#forge:seeds": 1
+            "minecraft:beetroot_seeds": 1,
+            "minecraft:bone_meal": 1
           }
         },
         {
@@ -386,8 +385,8 @@
             "goety:ectoplasm": 2,
             "goety:withered_manuscript": 1,
             "minecraft:paper": 1,
-            "#forge:rods/blaze": 1,
-            "#minecraft:soul_fire_base_blocks": 1
+            "minecraft:soul_sand": 1,
+            "#forge:rods/blaze": 1
           }
         },
         {
@@ -505,12 +504,12 @@
           "output": "goety:dark_scythe",
           "count": 1,
           "ingredients": {
+            "goety:haunted_log": 1,
             "goety:hunger_core": 1,
             "goety:pale_steel_ingot": 1,
             "goety:savage_tooth": 1,
             "minecraft:iron_hoe": 1,
-            "#forge:gems/diamond": 1,
-            "#goety:haunted_logs": 1
+            "#forge:gems/diamond": 1
           }
         },
         {
@@ -577,9 +576,9 @@
             "goety:animation_core": 1,
             "goety:overgrown_roots": 1,
             "goety:venomous_fang": 1,
+            "minecraft:beetroot_seeds": 4,
             "minecraft:bone_meal": 1,
-            "minecraft:sweet_berries": 1,
-            "#forge:seeds": 4
+            "minecraft:sweet_berries": 1
           }
         },
         {
@@ -588,8 +587,8 @@
           "ingredients": {
             "goety:empty_focus": 1,
             "minecraft:lava_bucket": 2,
-            "#forge:obsidian": 1,
-            "#forge:stone": 2
+            "minecraft:stone": 2,
+            "#forge:obsidian": 1
           }
         },
         {
@@ -618,8 +617,8 @@
           "count": 1,
           "ingredients": {
             "minecraft:lead": 2,
-            "#forge:gems/lapis": 1,
-            "#minecraft:soul_fire_base_blocks": 1
+            "minecraft:soul_sand": 1,
+            "#forge:gems/lapis": 1
           }
         },
         {
@@ -676,8 +675,8 @@
             "goety:ectoplasm": 1,
             "minecraft:echo_shard": 1,
             "minecraft:paper": 1,
-            "minecraft:wither_skeleton_skull": 1,
-            "#minecraft:soul_fire_base_blocks": 1
+            "minecraft:soul_sand": 1,
+            "minecraft:wither_skeleton_skull": 1
           }
         },
         {
@@ -736,7 +735,7 @@
             "goety:dark_wand": 1,
             "minecraft:blue_ice": 2,
             "minecraft:snow_block": 1,
-            "#forge:stone": 1,
+            "minecraft:stone": 1,
             "#forge:storage_blocks/lapis": 1
           }
         },
@@ -759,10 +758,10 @@
             "goety:cursed_ingot": 1,
             "goety:dark_wand": 1,
             "goety:occult_fabric": 1,
+            "minecraft:acacia_log": 1,
             "#forge:gems/amethyst": 3,
             "#forge:storage_blocks/amethyst": 1,
-            "#forge:storage_blocks/lapis": 1,
-            "#minecraft:logs": 1
+            "#forge:storage_blocks/lapis": 1
           }
         },
         {
@@ -772,7 +771,7 @@
             "goety:animation_core": 1,
             "goety:fireball_focus": 1,
             "minecraft:ghast_tear": 2,
-            "#minecraft:soul_fire_base_blocks": 2
+            "minecraft:soul_sand": 2
           }
         },
         {
@@ -887,10 +886,10 @@
           "ingredients": {
             "goety:dark_wand": 1,
             "goety:flying_ointment": 1,
+            "goety:haunted_log": 1,
             "goety:occult_fabric": 1,
             "goety:telekinesis_focus": 1,
-            "minecraft:hay_block": 1,
-            "#goety:haunted_logs": 1
+            "minecraft:hay_block": 1
           }
         },
         {
@@ -898,8 +897,8 @@
           "count": 1,
           "ingredients": {
             "goety:ectoplasm": 3,
-            "minecraft:water_bucket": 3,
-            "#goety:haunted_logs": 1
+            "goety:haunted_log": 1,
+            "minecraft:water_bucket": 3
           }
         },
         {
@@ -916,7 +915,7 @@
           "output": "goety:haunted_sapling",
           "count": 1,
           "ingredients": {
-            "#minecraft:saplings": 1
+            "minecraft:acacia_sapling": 1
           }
         },
         {
@@ -926,12 +925,12 @@
             "goety:ectoplasm": 1,
             "goety:grave_dust": 1,
             "goety:soul_emerald": 1,
+            "minecraft:black_bed": 1,
             "minecraft:clock": 1,
             "minecraft:daylight_detector": 1,
             "minecraft:phantom_membrane": 1,
             "#forge:ender_pearls": 1,
-            "#forge:slimeballs": 1,
-            "#minecraft:beds": 1
+            "#forge:slimeballs": 1
           }
         },
         {
@@ -955,9 +954,9 @@
           "ingredients": {
             "goety:cursed_ingot": 1,
             "minecraft:bell": 1,
+            "minecraft:emerald": 1,
             "minecraft:sculk_shrieker": 1,
-            "#forge:chests/ender": 1,
-            "#forge:gems/emerald": 1
+            "#forge:chests/ender": 1
           }
         },
         {
@@ -966,9 +965,9 @@
           "ingredients": {
             "goety:empty_focus": 1,
             "goety:savage_tooth": 1,
+            "minecraft:beef": 1,
             "minecraft:rotten_flesh": 2,
-            "#goety:meat": 1,
-            "#minecraft:soul_fire_base_blocks": 1
+            "minecraft:soul_sand": 1
           }
         },
         {
@@ -1000,10 +999,10 @@
           "ingredients": {
             "goety:animation_core": 1,
             "minecraft:arrow": 2,
+            "minecraft:black_stained_glass": 2,
             "#forge:dusts/glowstone": 1,
             "#forge:ender_pearls": 1,
-            "#forge:gems/lapis": 2,
-            "#forge:glass": 2
+            "#forge:gems/lapis": 2
           }
         },
         {
@@ -1069,7 +1068,7 @@
             "goety:magic_emerald": 1,
             "minecraft:ghast_tear": 1,
             "minecraft:lava_bucket": 1,
-            "#goety:wildfire_ingredient": 1
+            "minecraft:netherite_scrap": 1
           }
         },
         {
@@ -1097,9 +1096,9 @@
           "count": 1,
           "ingredients": {
             "goety:aging_cream": 1,
+            "minecraft:cod": 4,
             "minecraft:nautilus_shell": 1,
-            "minecraft:tide_armor_trim_smithing_template": 1,
-            "#minecraft:fishes": 4
+            "minecraft:tide_armor_trim_smithing_template": 1
           }
         },
         {
@@ -1145,8 +1144,8 @@
           "output": "goety:jei_dummy/none",
           "count": 1,
           "ingredients": {
-            "minecraft:sweet_berries": 1,
-            "#minecraft:fishes": 1
+            "minecraft:cod": 1,
+            "minecraft:sweet_berries": 1
           }
         },
         {
@@ -1254,8 +1253,8 @@
           "count": 1,
           "ingredients": {
             "goety:savage_tooth": 1,
-            "#forge:ingots/iron": 1,
-            "#goety:meat": 1
+            "minecraft:beef": 1,
+            "#forge:ingots/iron": 1
           }
         },
         {
@@ -1281,9 +1280,9 @@
             "minecraft:experience_bottle": 1,
             "minecraft:gray_wool": 1,
             "minecraft:map": 1,
+            "minecraft:soul_sand": 1,
             "#forge:gems/amethyst": 1,
-            "#forge:storage_blocks/redstone": 1,
-            "#minecraft:soul_fire_base_blocks": 1
+            "#forge:storage_blocks/redstone": 1
           }
         },
         {
@@ -1315,21 +1314,21 @@
           "ingredients": {
             "goety:occult_fabric": 1,
             "goety:pale_steel_ingot": 1,
+            "minecraft:chiseled_stone_bricks": 1,
             "minecraft:crossbow": 1,
-            "minecraft:map": 1,
-            "#forge:gems/emerald": 1,
-            "#minecraft:stone_bricks": 1
+            "minecraft:emerald": 1,
+            "minecraft:map": 1
           }
         },
         {
           "output": "goety:jei_dummy/none",
           "count": 1,
           "ingredients": {
+            "minecraft:black_terracotta": 1,
+            "minecraft:chiseled_red_sandstone": 1,
             "minecraft:map": 1,
             "minecraft:tnt": 1,
-            "#forge:ingots/gold": 1,
-            "#forge:sandstone": 1,
-            "#minecraft:terracotta": 1
+            "#forge:ingots/gold": 1
           }
         },
         {
@@ -1381,11 +1380,11 @@
           "output": "goety:jei_dummy/none",
           "count": 1,
           "ingredients": {
+            "minecraft:blackstone": 1,
             "minecraft:map": 1,
+            "minecraft:porkchop": 1,
             "#forge:storage_blocks/gold": 1,
-            "#forge:storage_blocks/quartz": 1,
-            "#goety:full_blackstone_craft": 1,
-            "#goety:hoglin_meat": 1
+            "#forge:storage_blocks/quartz": 1
           }
         },
         {
@@ -1396,17 +1395,17 @@
             "minecraft:map": 1,
             "minecraft:nether_bricks": 1,
             "minecraft:nether_wart": 1,
-            "#minecraft:soul_fire_base_blocks": 1
+            "minecraft:soul_sand": 1
           }
         },
         {
           "output": "goety:jei_dummy/none",
           "count": 1,
           "ingredients": {
+            "goety:highrock": 1,
             "minecraft:map": 1,
             "#forge:storage_blocks/copper": 1,
             "#forge:storage_blocks/iron": 1,
-            "#goety:full_highrock_craft": 1,
             "#goety:full_silt_craft": 1
           }
         },
@@ -1414,21 +1413,21 @@
           "output": "goety:jei_dummy/none",
           "count": 1,
           "ingredients": {
+            "minecraft:black_banner": 1,
             "minecraft:carved_pumpkin": 1,
             "minecraft:crossbow": 1,
-            "minecraft:map": 1,
-            "#forge:gems/emerald": 1,
-            "#minecraft:banners": 1
+            "minecraft:emerald": 1,
+            "minecraft:map": 1
           }
         },
         {
           "output": "goety:jei_dummy/none",
           "count": 1,
           "ingredients": {
+            "goety:crag_bricks": 1,
             "goety:gold_candlestick": 1,
             "goety:rotten_sapling": 1,
             "minecraft:map": 1,
-            "#goety:full_crag_craft": 1,
             "#goety:full_silt_craft": 1
           }
         },
@@ -1436,22 +1435,22 @@
           "output": "goety:jei_dummy/none",
           "count": 1,
           "ingredients": {
+            "goety:crag_bricks": 1,
+            "minecraft:bookshelf": 1,
+            "minecraft:emerald": 1,
             "minecraft:map": 1,
-            "#forge:bookshelves": 1,
-            "#forge:gems/amethyst": 1,
-            "#forge:gems/emerald": 1,
-            "#goety:full_crag_craft": 1
+            "#forge:gems/amethyst": 1
           }
         },
         {
           "output": "goety:jei_dummy/none",
           "count": 1,
           "ingredients": {
+            "goety:haunted_log": 1,
             "goety:spider_egg": 1,
+            "minecraft:beef": 1,
             "minecraft:cobweb": 1,
-            "minecraft:map": 1,
-            "#forge:raw_meat": 1,
-            "#goety:haunted_logs": 1
+            "minecraft:map": 1
           }
         },
         {
@@ -1509,9 +1508,9 @@
           "output": "goety:jei_dummy/none",
           "count": 1,
           "ingredients": {
+            "minecraft:brown_mushroom": 1,
             "minecraft:clock": 1,
-            "minecraft:netherrack": 1,
-            "#forge:mushrooms": 1
+            "minecraft:netherrack": 1
           }
         },
         {
@@ -1527,17 +1526,17 @@
           "output": "goety:jei_dummy/none",
           "count": 1,
           "ingredients": {
+            "minecraft:cod": 1,
             "minecraft:honeycomb": 1,
-            "minecraft:sweet_berries": 1,
-            "#minecraft:fishes": 1
+            "minecraft:sweet_berries": 1
           }
         },
         {
           "output": "goety:jei_dummy/none",
           "count": 1,
           "ingredients": {
-            "#forge:bones": 2,
-            "#goety:meat": 1
+            "minecraft:beef": 1,
+            "#forge:bones": 2
           }
         },
         {
@@ -1652,9 +1651,9 @@
           "output": "goety:jei_dummy/none",
           "count": 1,
           "ingredients": {
+            "minecraft:cod": 1,
             "minecraft:sea_pickle": 1,
-            "#forge:bones": 1,
-            "#minecraft:fishes": 1
+            "#forge:bones": 1
           }
         },
         {
@@ -1670,9 +1669,9 @@
           "output": "goety:jei_dummy/none",
           "count": 1,
           "ingredients": {
+            "minecraft:beef": 1,
             "#forge:bones": 1,
-            "#forge:gunpowder": 1,
-            "#goety:meat": 1
+            "#forge:gunpowder": 1
           }
         },
         {
@@ -1691,8 +1690,8 @@
           "count": 1,
           "ingredients": {
             "minecraft:magma_block": 1,
-            "#forge:gems/amethyst": 1,
-            "#forge:stone": 1
+            "minecraft:stone": 1,
+            "#forge:gems/amethyst": 1
           }
         },
         {
@@ -1709,9 +1708,9 @@
           "count": 1,
           "ingredients": {
             "goety:grave_dust": 1,
+            "goety:haunted_log": 1,
             "goety:hunger_core": 1,
-            "goety:savage_tooth": 1,
-            "#goety:haunted_logs": 1
+            "goety:savage_tooth": 1
           }
         },
         {
@@ -1743,8 +1742,8 @@
           "output": "goety:jei_dummy/none",
           "count": 1,
           "ingredients": {
-            "#forge:bones": 2,
-            "#minecraft:fishes": 1
+            "minecraft:cod": 1,
+            "#forge:bones": 2
           }
         },
         {
@@ -1762,7 +1761,7 @@
           "count": 1,
           "ingredients": {
             "goety:ectoplasm": 1,
-            "#forge:glass": 1,
+            "minecraft:black_stained_glass": 1,
             "#forge:ingots/copper": 1
           }
         },
@@ -1770,9 +1769,9 @@
           "output": "goety:jei_dummy/none",
           "count": 1,
           "ingredients": {
+            "minecraft:beef": 1,
             "#forge:bones": 1,
-            "#forge:ingots/copper": 1,
-            "#goety:meat": 1
+            "#forge:ingots/copper": 1
           }
         },
         {
@@ -1808,9 +1807,9 @@
           "output": "goety:jei_dummy/none",
           "count": 1,
           "ingredients": {
+            "minecraft:beef": 1,
             "minecraft:ice": 1,
-            "#forge:bones": 1,
-            "#goety:meat": 1
+            "#forge:bones": 1
           }
         },
         {
@@ -1880,7 +1879,7 @@
             "goety:mystic_core": 1,
             "goety:overgrown_roots": 4,
             "goety:soul_emerald": 1,
-            "#minecraft:leaves": 1
+            "minecraft:acacia_leaves": 1
           }
         },
         {
@@ -1932,9 +1931,9 @@
           "count": 1,
           "ingredients": {
             "goety:slimy_focus": 1,
+            "minecraft:charcoal": 1,
             "minecraft:piston": 1,
-            "minecraft:tnt": 1,
-            "#minecraft:coals": 1
+            "minecraft:tnt": 1
           }
         },
         {
@@ -2029,11 +2028,11 @@
             "goety:ectoplasm": 1,
             "goety:magic_emerald": 1,
             "goety:shade_brazier": 1,
+            "minecraft:candle": 1,
             "minecraft:sculk_catalyst": 1,
             "minecraft:skeleton_skull": 1,
             "minecraft:wither_skeleton_skull": 1,
-            "minecraft:zombie_head": 1,
-            "#minecraft:candles": 1
+            "minecraft:zombie_head": 1
           }
         },
         {
@@ -2101,11 +2100,11 @@
           "output": "goety:nether_robe",
           "count": 1,
           "ingredients": {
+            "minecraft:nether_wart_block": 2,
             "#forge:ingots/gold": 1,
             "#forge:ingots/netherite": 1,
             "#forge:leather": 1,
-            "#goety:nether_robe_upgrade": 1,
-            "#minecraft:wart_blocks": 2
+            "#goety:nether_robe_upgrade": 1
           }
         },
         {
@@ -2156,9 +2155,9 @@
           "count": 1,
           "ingredients": {
             "goety:cursed_ingot": 1,
+            "minecraft:emerald": 1,
             "minecraft:sculk_catalyst": 1,
-            "#forge:gems/emerald": 1,
-            "#minecraft:soul_fire_base_blocks": 1
+            "minecraft:soul_sand": 1
           }
         },
         {
@@ -2285,7 +2284,7 @@
           "ingredients": {
             "goety:animation_core": 1,
             "goety:ectoplasm": 2,
-            "#goety:slab_blackstone_craft": 3
+            "minecraft:blackstone_slab": 3
           }
         },
         {
@@ -2303,7 +2302,7 @@
           "ingredients": {
             "goety:animation_core": 1,
             "goety:ectoplasm": 2,
-            "#goety:slab_deepslate_craft": 3
+            "minecraft:deepslate_brick_slab": 3
           }
         },
         {
@@ -2321,7 +2320,7 @@
           "ingredients": {
             "goety:animation_core": 1,
             "goety:ectoplasm": 2,
-            "#goety:slab_highrock_craft": 3
+            "goety:highrock_brick_slab": 3
           }
         },
         {
@@ -2348,7 +2347,7 @@
           "ingredients": {
             "goety:animation_core": 1,
             "goety:ectoplasm": 2,
-            "#goety:slab_ominous_stone_craft": 3
+            "goety:ominous_stone_brick_slab": 3
           }
         },
         {
@@ -2434,10 +2433,10 @@
           "ingredients": {
             "minecraft:gold_ingot": 1,
             "minecraft:piston": 1,
+            "minecraft:red_sand": 1,
             "#forge:ender_pearls": 1,
             "#forge:gems/lapis": 1,
-            "#forge:ingots/gold": 1,
-            "#forge:sand": 1
+            "#forge:ingots/gold": 1
           }
         },
         {
@@ -2562,10 +2561,10 @@
             "goety:ectoplasm": 1,
             "goety:grave_dust": 1,
             "minecraft:podzol": 1,
+            "minecraft:soul_sand": 1,
             "#forge:cobblestone/mossy": 1,
             "#goety:rotting_focus": 1,
-            "#goety:shade_stone": 2,
-            "#minecraft:soul_fire_base_blocks": 1
+            "#goety:shade_stone": 2
           }
         },
         {
@@ -2577,15 +2576,15 @@
             "goety:grave_dust": 1,
             "goety:osseous_focus": 1,
             "minecraft:bone_block": 1,
-            "#goety:shade_stone": 2,
-            "#minecraft:soul_fire_base_blocks": 1
+            "minecraft:soul_sand": 1,
+            "#goety:shade_stone": 2
           }
         },
         {
           "output": "goety:shade_stone",
           "count": 1,
           "ingredients": {
-            "#forge:stone": 1
+            "minecraft:stone": 1
           }
         },
         {
@@ -2614,7 +2613,7 @@
           "output": "goety:siltstone",
           "count": 1,
           "ingredients": {
-            "#forge:sandstone": 1
+            "minecraft:chiseled_red_sandstone": 1
           }
         },
         {
@@ -2624,7 +2623,7 @@
             "goety:ectoplasm": 2,
             "goety:soul_bolt_focus": 1,
             "minecraft:skeleton_skull": 3,
-            "#minecraft:soul_fire_base_blocks": 3
+            "minecraft:soul_sand": 3
           }
         },
         {
@@ -2709,7 +2708,7 @@
             "goety:ghost_fire_focus": 1,
             "goety:osseous_focus": 1,
             "goety:spirit_fabric": 2,
-            "#minecraft:soul_fire_base_blocks": 1
+            "minecraft:soul_sand": 1
           }
         },
         {
@@ -2725,7 +2724,7 @@
           "output": "goety:steep_wood",
           "count": 1,
           "ingredients": {
-            "#goety:steepable_wood": 1
+            "goety:pine_wood": 1
           }
         },
         {
@@ -2800,13 +2799,13 @@
           "count": 1,
           "ingredients": {
             "goety:empty_focus": 1,
+            "minecraft:acacia_boat": 1,
             "minecraft:lead": 1,
             "#forge:ender_pearls": 1,
             "#forge:gems/diamond": 1,
             "#forge:gems/quartz": 2,
             "#forge:ingots/gold": 1,
-            "#forge:ingots/iron": 1,
-            "#goety:boats": 1
+            "#forge:ingots/iron": 1
           }
         },
         {
@@ -3136,7 +3135,7 @@
             "goety:ectoplasm": 2,
             "goety:occult_fabric": 3,
             "goety:soul_emerald": 1,
-            "#minecraft:logs": 2
+            "minecraft:acacia_log": 2
           }
         },
         {
@@ -3145,8 +3144,8 @@
           "ingredients": {
             "goety:animation_core": 1,
             "goety:occult_fabric": 4,
-            "#minecraft:leaves": 2,
-            "#minecraft:logs": 2
+            "minecraft:acacia_leaves": 2,
+            "minecraft:acacia_log": 2
           }
         },
         {
@@ -3157,11 +3156,11 @@
             "goety:cursed_ingot": 1,
             "goety:dark_wand": 1,
             "goety:magic_fabric": 1,
+            "minecraft:acacia_log": 1,
             "minecraft:fermented_spider_eye": 1,
             "#forge:bones": 1,
             "#forge:slimeballs": 1,
-            "#forge:storage_blocks/lapis": 1,
-            "#minecraft:logs": 1
+            "#forge:storage_blocks/lapis": 1
           }
         },
         {
@@ -3266,7 +3265,7 @@
             "minecraft:blaze_powder": 4,
             "minecraft:goat_horn{instrument:\"minecraft:feel_goat_horn\"}": 1,
             "minecraft:netherite_scrap": 2,
-            "#forge:ingots/gold": 2
+            "minecraft:gold_ingot": 2
           }
         },
         {

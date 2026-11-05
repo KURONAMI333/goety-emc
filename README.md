@@ -20,8 +20,8 @@ Most of what Goety adds is gathered from world plants and chamber loot, or
 made in rituals and cauldrons rather than in the crafting grid. ProjectE
 cannot price any of those, so they read as 0 EMC.
 
-This mod writes the values that cannot be derived (107 items on 1.21.1, 104
-on 1.20.1, plus 319 ritual conversions on 1.21.1 and 280 on 1.20.1); ProjectE
+This mod writes the values that cannot be derived (115 items on 1.21.1, 103
+on 1.20.1, plus 322 ritual conversions on 1.21.1 and 313 on 1.20.1); ProjectE
 derives the items crafted from them. Ritual conversions are transcribed at
 the sum of their ingredients, so no ritual route can become a generator.
 

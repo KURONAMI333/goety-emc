@@ -10,7 +10,7 @@
 
 | | 1.21.1 NeoForge | 1.20.1 Forge |
 |---|---|---|
-| 追加した jar | `emc-for-goety-0.1.0+neoforge-1.21.1.jar`（数B、SHA-256 `8a757152c687e9b8194d02720e5d0fc27f96dc92b04ebbc057333251af9055b3`） | `emc-for-goety-0.1.0+forge-1.20.1.jar`（9660 B、SHA-256 `d7a0309b92ed77d3e27a303958f9b4d719b05f1e041ffef9e314586df0a98e95`） |
+| 追加した jar | `emc-for-goety-0.1.0+neoforge-1.21.1.jar`（13,769 B、SHA-256 `45c79862c0f22267b0c923c67a8e943357093bee054797609cdb089592e0cabf`） | `emc-for-goety-0.1.0+forge-1.20.1.jar`（10,217 B、SHA-256 `1e7dd7855a78f05eef25661b5d9865a234efca5aa6fb099624a72e18eb432bd1`） |
 | ホスト | `goety-3.2.2.jar` | `goety-2.5.60.3.jar` |
 | ProjectE | `ProjectE-1.21.1-PE1.1.0.jar` | `ProjectE-1.20.1-PE1.0.1.jar` |
 | 依存追加 | `curios-neoforge-9.5.1+1.21.1.jar`（Goety 3.2.2 が `curios [9.5.1,)` を require） | `curios-forge-5.14.1+1.20.1.jar`（Goety 2.5.60.3 が `curios [1.20-5.3.4,)` を require） |
@@ -124,3 +124,65 @@ ProjectE 最終値（pregen より）を比較した。結果の要点:
   basalt 4 / vine 8 / apple 128 / beacon 4096 / ghast_tear 4096 等）のオーダーには一致している。
   Hexerei・Eternal Starlight の値の基準（vanilla anchor ベースの粗推定）と外れた値付けは見当たらない。次回の締め直しは
   実機確認後に行う。
+
+## 追補（2026-11-05 14:50）: タグ混在の除去・値修正とアドオンあり／なし比較
+
+### 直したもの
+
+1. **変換材料の複数メンバータグを最安メンバーへ置換**（`tools/generate_emc.py` の `TAG_REPLACEMENT`）。
+   ProjectE の TagMapper は変換が参照したタグとメンバーを双方向に結ぶため、`#c:stone`・
+   `#forge:tools/bows`・`#minecraft:candles` のような広いタグを材料に置くと、**メンバー全体が
+   タグの最安値まで下がる**。実測（修正前のアドオンあり dump と baseline の比較）:
+   `polished_granite` 16→1、`mekanism:electric_bow` 7492→48、`minecraft:*_candle` 33→28 など
+   238 行（1.21.1）／163 行（1.20.1）が動いていた。各タグは、そのセルのサーバー jar と
+   アドオンなし dump から求めた**最安の既知メンバー**（同値ならバニラ優先）へ置き換えた
+   （`_work/emc-four-20261105/tagrep.py`）。残るタグは単一メンバー・全員無値・Goety 内のみで、
+   非 Goety の値を動かせない。
+2. **研究スクロール 7 種を 16 → 96**。ホストの `paper_from_research_scroll`（スクロール1 → 紙3）が
+   `#goety:research_scrolls` の最安メンバーを見るため、16 のままだと**バニラの紙が 32 → 5** に
+   下がっていた。96 = 紙3枚 × 32 で、紙の既存値を保つ。
+3. **`goety:tall_skull` を 32 → 256**。`goety:skulls` タグのアンカーは `minecraft:skeleton_skull` 256 で、
+   32 だと `goety:skull_pile`（スカル4個）が 1024 → 128 に下がっていた。256 で 1024 を保つ。
+4. **`goety:snap_fungus` は書かない**。ホストの `snap_warts_fungus`（snap_fungus 1 → snap_warts 4）が
+   逆向きに効き、16 を書くと既存の `goety:snap_warts` 280 が 4 に下がる。アドオンなしでも
+   snap_fungus は無値なので、そのまま無値にした（removed 0 を優先）。
+
+### アドオンあり／なし（同一セル・同一手順、`(item, data, emc)` 行の多重集合で比較）
+
+| セル | なし rows | 修正前 あり | 修正後 あり | 修正前 消えた/増えた/非 Goety | 修正後 消えた/増えた/非 Goety |
+|---|---|---|---|---|---|
+| 1.21.1 | 1918 | 2513 | 2537 | 272 / 867 / **238** | **0 / 619 / 0** |
+| 1.20.1 | 2074 | 2653 | 2674 | 230 / 809 / **163** | **0 / 600 / 0** |
+
+- 比較: `_work/emc-four-20261105/compare_sisters.py --ns goety: --cell {1211,1201}`。
+- 1.21.1 の修正前スナップショットは `goety-addon-1211.before-fix.json`（`.prefix` も同内容）、
+  1.20.1 は `goety-addon-1201.prefix.json`。
+- 両セルとも `Failed to read conversions` **0**。最終 dump は
+  `_work/emc-four-20261105/dumps-sisters/goety-addon-{1211,1201}.json`。
+- ポーション類は ProjectE の醸造マッパーが `minecraft:potion` 等の id に `data` で Goety の
+  ポーション種を書くため、比較器は `data` 内の名前空間も Goety 所有として扱う。
+
+### 再発防止チェック
+
+```
+cd mod-128-goety-emc
+python3 tools/check_emc_safety.py            # exit 0（通常データ）
+python3 tools/check_emc_safety.py --inject-tag forge:ingots   # exit 1（混在タグを注入）
+```
+
+- 通常: exit **0**。注入: exit **1**。変換材料のタグをサーバー jar から解決し、既知の値が
+  2つ以上食い違う集約タグが残っていないことを確かめる（未解決タグは `forge:ingots` / `c:gems`
+  等の集約名で判定）。1.21.1 は `c:ingots`、1.20.1 は `forge:ingots` と綴りが違うため、
+  名前規則が両方を拾う。
+
+### emc_lint（値表・survey・ホスト jar・ProjectE jar）
+
+- 1.21.1: **A = 0**、B = 18（split-recipe 5・zero-floor 13）、exit 0。
+- 1.20.1: **A = 0**、B = 18（split-recipe と zero-floor slabs）、exit 0。
+
+### 終了時の状態
+
+- `mapping.toml` は両セルとも Hexerei の検証サーバーと同じ形へ戻し、`diff` **差分なし**
+  （1211 `dumpToFile=false` / `usePregenerated=false`、1201 `pregenerate=false`）。
+- jar の SHA-256 は両セルの `mods/` とビルド成果物で一致（上表）。
+- 検証サーバーは停止済み（port 25621 / 25622 の listener なし、java プロセスなし）。

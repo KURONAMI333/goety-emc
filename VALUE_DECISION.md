@@ -27,8 +27,7 @@ amethyst_gems 32 (c:gems/amethyst), ghast_tear 4096, echo/eye/varied gem bands.
 
 ## Rules
 
-1. **Write only what the baseline leaves unvalued.** 116 ids on NeoForge 1.21.1 and
-   104 on Forge 1.20.1 are written as `values.before`. All 60/69 ids that
+1. **Write only what the baseline leaves unvalued.** 115 ids on NeoForge 1.21.1 and 103 on Forge 1.20.1 are written as `values.before` (`snap_fungus` is not written: its host recipe would lower `snap_warts` 280 → 4, see rule 8). All 60/69 ids that
    `pe_already_valued` reports (chorus woods, log families, leaves, saplings, planks,
    pottery sherds, magic emerald) are left unwritten on both cells. They already carry
    a value through vanilla tags (`#minecraft:logs`/`#minecraft:planks`/`#minecraft:leaves`/
@@ -129,8 +128,9 @@ amethyst_gems 32 (c:gems/amethyst), ghast_tear 4096, echo/eye/varied gem bands.
 
 ## Checks run
 
-- `python3 tools/generate_emc.py --check` → `ok: 116 NeoForge ids, 104 Forge ids,
-  319 NF + 309 Forge conversions`.
+- `python3 tools/generate_emc.py --check` → `ok: 115 NeoForge ids, 103 Forge ids,
+  322 NF + 313 Forge conversions`.
+- `python3 tools/check_emc_safety.py` → exit 0; `--inject-tag forge:ingots` → exit 1.
 - `emc_lint.py` both cells (survey + host + ProjectE jars):
   - 1.21.1: **A = 0**; B = 18 (split-recipe 5 + zero-floor slabs 13, see VERIFY).
   - 1.20.1: **A = 0**; B = 18 (split-recipe and zero-floor slabs).

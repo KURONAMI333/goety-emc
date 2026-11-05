@@ -87,7 +87,11 @@ VALUES = [
     ("sienna_grass", 1, None, "plant band (1)"),
     ("tall_end_grass", 1, None, "plant band (1)"),
     ("windswept_dead_bush", 1, None, "dead bush band (1)"),
-    ("snap_fungus", 16, None, "mushroom barter loot (16) ESTIMATE"),
+    # snap_fungus is deliberately not written: the host recipe snap_warts_fungus
+    # (1 snap_fungus -> 4 snap_warts) would make ProjectE lower snap_warts from
+    # its baseline 280 (4 crimson + 4 warped fungus + nether wart) to 4, taking
+    # an existing value away. The baseline leaves snap_fungus itself unvalued,
+    # so the add-on keeps it that way.
     ("firethorn_berries", 16, None, "berries band (16)"),
     ("spider_egg", 16, None, "egg band (16) ESTIMATE"),
     # End stone family.
@@ -119,18 +123,21 @@ VALUES = [
     ("sculptured_statue_6", 32, None, "stone block band (32)"),
     ("sculptured_statue_7", 32, None, "stone block band (32)"),
     ("sculptured_statue_8", 32, None, "stone block band (32)"),
-    ("tall_skull", 32, None, "skull band (32) ESTIMATE"),
+    ("tall_skull", 256, None, "skull band (256): goety:skulls tag member, anchor minecraft:skeleton_skull 256"),
     ("weathered_dark_oak_fence", 32, None, "fence band (32) ESTIMATE"),
     ("weathered_oak_fence", 32, None, "fence band (32) ESTIMATE"),
     ("spider_sac", 16, None, "string band raises (16) ESTIMATE"),
     # Drops / trinkets / loot.
-    ("buried_scroll", 16, None, "paper band (16)"),
-    ("floral_scroll", 16, None, "paper band (16)"),
-    ("front_scroll", 16, None, "paper band (16)"),
-    ("haunting_scroll", 16, None, "paper band (16)"),
-    ("mistral_scroll", 16, None, "paper band (16)"),
-    ("ravaging_scroll", 16, None, "paper band (16)"),
-    ("warred_scroll", 16, None, "paper band (16)"),
+    # 1 scroll -> 3 paper (host recipe paper_from_research_scroll, priced at
+    # the cheapest #goety:research_scrolls member). At 16 that recipe made
+    # vanilla paper 5; 96 = 3 x paper 32 keeps the vanilla value.
+    ("buried_scroll", 96, None, "3 paper band (96)"),
+    ("floral_scroll", 96, None, "3 paper band (96)"),
+    ("front_scroll", 96, None, "3 paper band (96)"),
+    ("haunting_scroll", 96, None, "3 paper band (96)"),
+    ("mistral_scroll", 96, None, "3 paper band (96)"),
+    ("ravaging_scroll", 96, None, "3 paper band (96)"),
+    ("warred_scroll", 96, None, "3 paper band (96)"),
     ("refuse_bottle", 16, None, "bottle band (16)"),
     ("grave_dust", 16, None, "clay ball band (16) ESTIMATE; ingredient"),
     ("raging_matter", 64, None, "barter material band (64) ESTIMATE"),
@@ -227,13 +234,106 @@ INFUSE_TYPES = {
 # route, so naming one 96 variant is the price, not an estimate.
 GOAT_HORN_INSTRUMENT = "minecraft:feel_goat_horn"
 
+# Multi-item tags are never used as conversion ingredients. ProjectE's
+# TagMapper links a tag to its members in both directions, so one conversion
+# asking for #c:stone / #forge:tools/bows lowers every member to the tag's
+# cheapest value (measured 2026-11-05: polished_granite 16 -> 1,
+# mekanism:electric_bow 7492 -> 48, candles 33 -> 28). Each wide tag is
+# replaced by the member with the lowest no-add-on value (tie: vanilla item
+# first), measured from the cell's own test-server jars and baseline dump by
+# _work/emc-four-20261105/tagrep.py. Tags absent from this map are
+# single-member, entirely unvalued, or goety-only with no valued member, so
+# they cannot move a non-Goety value.
+TAG_REPLACEMENT = {
+    "nf": {
+        "c:bookshelves": "minecraft:bookshelf",
+        "c:gems/emerald": "minecraft:emerald",
+        "c:mushrooms": "minecraft:brown_mushroom",
+        "c:raw_meat": "minecraft:beef",
+        "c:sand": "minecraft:red_sand",
+        "c:sandstone": "minecraft:red_sandstone",
+        "c:seeds": "minecraft:beetroot_seeds",
+        "c:stone": "minecraft:stone",
+        "c:tools/bow": "minecraft:bow",
+        "goety:ancient_plants": "minecraft:torchflower",
+        "goety:boats": "minecraft:acacia_boat",
+        "goety:full_blackstone_craft": "minecraft:blackstone",
+        "goety:full_crag_craft": "goety:crag_bricks",
+        "goety:full_highrock_craft": "goety:highrock",
+        "goety:haunted_logs": "goety:haunted_log",
+        "goety:hoglin_meat": "minecraft:porkchop",
+        "goety:meat": "minecraft:beef",
+        "goety:slab_blackstone_craft": "minecraft:blackstone_slab",
+        "goety:slab_deepslate_craft": "minecraft:deepslate_brick_slab",
+        "goety:slab_highrock_craft": "goety:highrock_brick_slab",
+        "goety:slab_ominous_stone_craft": "goety:ominous_stone_brick_slab",
+        "goety:steepable_wood": "goety:pine_wood",
+        "goety:wildfire_ingredient": "minecraft:netherite_scrap",
+        "minecraft:banners": "minecraft:black_banner",
+        "minecraft:beds": "minecraft:black_bed",
+        "minecraft:candles": "minecraft:candle",
+        "minecraft:coals": "minecraft:charcoal",
+        "minecraft:decorated_pot_sherds": "minecraft:angler_pottery_sherd",
+        "minecraft:fishes": "minecraft:cod",
+        "minecraft:leaves": "minecraft:acacia_leaves",
+        "minecraft:logs": "minecraft:acacia_log",
+        "minecraft:saplings": "minecraft:acacia_sapling",
+        "minecraft:soul_fire_base_blocks": "minecraft:soul_sand",
+        "minecraft:stone_bricks": "minecraft:chiseled_stone_bricks",
+        "minecraft:terracotta": "minecraft:pink_terracotta",
+        "minecraft:wart_blocks": "minecraft:nether_wart_block",
+    },
+    "forge": {
+        "forge:bookshelves": "minecraft:bookshelf",
+        "forge:gems/emerald": "minecraft:emerald",
+        "forge:glass": "minecraft:black_stained_glass",
+        "forge:mushrooms": "minecraft:brown_mushroom",
+        "forge:raw_meat": "minecraft:beef",
+        "forge:sand": "minecraft:red_sand",
+        "forge:sandstone": "minecraft:chiseled_red_sandstone",
+        "forge:seeds": "minecraft:beetroot_seeds",
+        "forge:stone": "minecraft:stone",
+        "forge:tools/bows": "minecraft:bow",
+        "goety:ancient_plants": "minecraft:torchflower",
+        "goety:boats": "minecraft:acacia_boat",
+        "goety:full_blackstone_craft": "minecraft:blackstone",
+        "goety:full_crag_craft": "goety:crag_bricks",
+        "goety:full_highrock_craft": "goety:highrock",
+        "goety:haunted_logs": "goety:haunted_log",
+        "goety:hoglin_meat": "minecraft:porkchop",
+        "goety:meat": "minecraft:beef",
+        "goety:slab_blackstone_craft": "minecraft:blackstone_slab",
+        "goety:slab_deepslate_craft": "minecraft:deepslate_brick_slab",
+        "goety:slab_highrock_craft": "goety:highrock_brick_slab",
+        "goety:slab_ominous_stone_craft": "goety:ominous_stone_brick_slab",
+        "goety:steepable_wood": "goety:pine_wood",
+        "goety:wildfire_ingredient": "minecraft:netherite_scrap",
+        "minecraft:banners": "minecraft:black_banner",
+        "minecraft:beds": "minecraft:black_bed",
+        "minecraft:candles": "minecraft:candle",
+        "minecraft:coals": "minecraft:charcoal",
+        "minecraft:decorated_pot_sherds": "minecraft:angler_pottery_sherd",
+        "minecraft:fishes": "minecraft:cod",
+        "minecraft:leaves": "minecraft:acacia_leaves",
+        "minecraft:logs": "minecraft:acacia_log",
+        "minecraft:saplings": "minecraft:acacia_sapling",
+        "minecraft:soul_fire_base_blocks": "minecraft:soul_sand",
+        "minecraft:stone_bricks": "minecraft:chiseled_stone_bricks",
+        "minecraft:terracotta": "minecraft:black_terracotta",
+        "minecraft:wart_blocks": "minecraft:nether_wart_block",
+    },
+}
 
-def _ingredient_from_doc(x: dict) -> tuple | None:
+
+def _ingredient_from_doc(x: dict, repl: dict | None = None) -> tuple | None:
     """Translate one host ``ingredients`` entry to (kind, id, data).
 
     ``kind`` is ``item`` / ``tag`` / ``item_data``. ``data`` is the
     PE component / NBT payload for component-aware items, else ``None``.
     Returns ``None`` for entries that must be ignored.
+
+    ``repl`` maps a wide tag to the concrete item that stands in for it
+    (see ``TAG_REPLACEMENT``); a tag outside the map stays a tag.
     """
     if not isinstance(x, dict):
         return None
@@ -272,11 +372,14 @@ def _ingredient_from_doc(x: dict) -> tuple | None:
                     {"minecraft:instrument": GOAT_HORN_INSTRUMENT})
         return ("item", ident, None)
     if "tag" in x:
-        return ("tag", x["tag"], None)
+        tag = x["tag"]
+        if repl and tag in repl:
+            return ("item", repl[tag], None)
+        return ("tag", tag, None)
     return None
 
 
-def load_conversions(jar: str, prefix: str) -> tuple[list[dict], list[str]]:
+def load_conversions(jar: str, prefix: str, repl: dict) -> tuple[list[dict], list[str]]:
     """Read non-vanilla recipes from the host jar. Returns (conversions, skipped).
 
     prefix is "data/goety/recipe/" on NeoForge 1.21.1 (c: tags) and
@@ -325,17 +428,17 @@ def load_conversions(jar: str, prefix: str) -> tuple[list[dict], list[str]]:
             for x in raw:
                 if not isinstance(x, dict):
                     continue
-                got = _ingredient_from_doc(x)
+                got = _ingredient_from_doc(x, repl)
                 if got is not None:
                     ings.append((*got, 1))
             ing = doc.get("ingredient")
             if isinstance(ing, dict):
-                got = _ingredient_from_doc(ing)
+                got = _ingredient_from_doc(ing, repl)
                 if got is not None:
                     ings.append((*got, 1))
             act = doc.get("activation_item")
             if isinstance(act, dict):
-                got = _ingredient_from_doc(act)
+                got = _ingredient_from_doc(act, repl)
                 if got is not None:
                     ings.append((*got, 1))
             # Skip alternate recipes that need another mod's item.
@@ -401,7 +504,6 @@ def extra_conversions(cell: str) -> list[dict]:
     """
     forge = cell == "forge"
     horn = _goat_horn_data(forge)
-    gold_tag = "forge:ingots/gold" if forge else "c:ingots/gold"
     convs: list[dict] = [
         {
             "output": "blazing_horn",
@@ -410,7 +512,7 @@ def extra_conversions(cell: str) -> list[dict]:
                 ("item", "minecraft:blaze_powder", None, 4),
                 (*horn, 1),
                 ("item", "minecraft:netherite_scrap", None, 2),
-                ("tag", gold_tag, None, 2),
+                ("item", "minecraft:gold_ingot", None, 2),
             ],
             "recipe": "manual:blazing_horn.json",
             "type": "minecraft:crafting_shaped",
@@ -574,8 +676,10 @@ def main() -> None:
         if not os.path.isfile(jar):
             print(f"missing host jar {jar} (see BRIEF_goety.md)")
             sys.exit(1)
-    convs_nf, skip_nf = load_conversions(JAR_NF, "data/goety/recipe/")
-    convs_forge, skip_forge = load_conversions(JAR_FORGE, "data/goety/recipes/")
+    convs_nf, skip_nf = load_conversions(JAR_NF, "data/goety/recipe/",
+                                          TAG_REPLACEMENT["nf"])
+    convs_forge, skip_forge = load_conversions(JAR_FORGE, "data/goety/recipes/",
+                                              TAG_REPLACEMENT["forge"])
     convs_nf = convs_nf + extra_conversions("nf")
     convs_forge = convs_forge + extra_conversions("forge")
     errors = check(convs_nf, convs_forge)

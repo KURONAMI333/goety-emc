@@ -10,7 +10,7 @@ Goety adds its wood types to vanilla's log tags, and ProjectE already prices `#m
 
 **Plants and end stone.** Chorus plants, end grass and fungus are priced on the vanilla vine/plant bands (1–16). End stone variants follow basalt and cobble (1–4), so the slab fractions (3 per 2 blocks and 6 per 4) stay below 1 EMC and read as 0 in the table rather than printing.
 
-**Ritual products.** Every ritual, cursed infuser, cauldron and brazier result is transcribed at the sum of its ingredients (activation item included), so no ritual route can become a generator. That is 319 conversions on NeoForge 1.21.1 and 280 on Forge 1.20.1. Cursed infuser swaps (dark robe / fancy, hedge witch gear, etc.) are 1:1.
+**Ritual products.** Every ritual, cursed infuser, cauldron and brazier result is transcribed at the sum of its ingredients (activation item included), so no ritual route can become a generator. That is 322 conversions on NeoForge 1.21.1 and 313 on Forge 1.20.1. Cursed infuser swaps (dark robe / fancy, hedge witch gear, etc.) are 1:1.
 
 **Seeds.** Ectoplasm, grave dust, shadow essence, spirit fabric and the other `?` materials that other rituals consume are seeded in `values.before` so the conversions can resolve. These first-pass numbers are estimates and are candidates for the next tightening pass.
 

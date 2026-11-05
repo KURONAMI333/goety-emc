@@ -115,11 +115,6 @@
       {
         "type": "projecte:item",
         "emc_value": 16,
-        "id": "goety:snap_fungus"
-      },
-      {
-        "type": "projecte:item",
-        "emc_value": 16,
         "id": "goety:firethorn_berries"
       },
       {
@@ -264,7 +259,7 @@
       },
       {
         "type": "projecte:item",
-        "emc_value": 32,
+        "emc_value": 256,
         "id": "goety:tall_skull"
       },
       {
@@ -284,37 +279,37 @@
       },
       {
         "type": "projecte:item",
-        "emc_value": 16,
+        "emc_value": 96,
         "id": "goety:buried_scroll"
       },
       {
         "type": "projecte:item",
-        "emc_value": 16,
+        "emc_value": 96,
         "id": "goety:floral_scroll"
       },
       {
         "type": "projecte:item",
-        "emc_value": 16,
+        "emc_value": 96,
         "id": "goety:front_scroll"
       },
       {
         "type": "projecte:item",
-        "emc_value": 16,
+        "emc_value": 96,
         "id": "goety:haunting_scroll"
       },
       {
         "type": "projecte:item",
-        "emc_value": 16,
+        "emc_value": 96,
         "id": "goety:mistral_scroll"
       },
       {
         "type": "projecte:item",
-        "emc_value": 16,
+        "emc_value": 96,
         "id": "goety:ravaging_scroll"
       },
       {
         "type": "projecte:item",
-        "emc_value": 16,
+        "emc_value": 96,
         "id": "goety:warred_scroll"
       },
       {
@@ -699,12 +694,12 @@
             },
             {
               "type": "projecte:item",
-              "tag": "goety:ancient_plants",
+              "id": "minecraft:angler_pottery_sherd",
               "amount": 1
             },
             {
               "type": "projecte:item",
-              "tag": "minecraft:decorated_pot_sherds",
+              "id": "minecraft:torchflower",
               "amount": 1
             }
           ]
@@ -728,15 +723,15 @@
             },
             {
               "type": "projecte:item",
-              "id": "minecraft:goat_horn",
-              "data": {
-                "minecraft:instrument": "minecraft:feel_goat_horn"
-              },
+              "id": "minecraft:emerald",
               "amount": 1
             },
             {
               "type": "projecte:item",
-              "tag": "c:gems/emerald",
+              "id": "minecraft:goat_horn",
+              "data": {
+                "minecraft:instrument": "minecraft:feel_goat_horn"
+              },
               "amount": 1
             }
           ]
@@ -755,6 +750,11 @@
             },
             {
               "type": "projecte:item",
+              "id": "minecraft:acacia_boat",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
               "id": "minecraft:minecart",
               "amount": 1
             },
@@ -766,11 +766,6 @@
             {
               "type": "projecte:item",
               "tag": "c:leather",
-              "amount": 1
-            },
-            {
-              "type": "projecte:item",
-              "tag": "goety:boats",
               "amount": 1
             }
           ]
@@ -892,12 +887,12 @@
             },
             {
               "type": "projecte:item",
-              "id": "minecraft:fletching_table",
+              "id": "minecraft:bow",
               "amount": 4
             },
             {
               "type": "projecte:item",
-              "tag": "c:tools/bow",
+              "id": "minecraft:fletching_table",
               "amount": 4
             }
           ]
@@ -979,13 +974,13 @@
             },
             {
               "type": "projecte:item",
-              "id": "minecraft:tnt",
-              "amount": 1
+              "id": "minecraft:stone",
+              "amount": 4
             },
             {
               "type": "projecte:item",
-              "tag": "c:stone",
-              "amount": 4
+              "id": "minecraft:tnt",
+              "amount": 1
             },
             {
               "type": "projecte:item",
@@ -1095,17 +1090,17 @@
             },
             {
               "type": "projecte:item",
+              "id": "minecraft:soul_sand",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
               "tag": "c:obsidian",
               "amount": 1
             },
             {
               "type": "projecte:item",
               "tag": "c:storage_blocks/amethyst",
-              "amount": 1
-            },
-            {
-              "type": "projecte:item",
-              "tag": "minecraft:soul_fire_base_blocks",
               "amount": 1
             }
           ]
@@ -1353,12 +1348,12 @@
             },
             {
               "type": "projecte:item",
-              "id": "minecraft:bone_meal",
+              "id": "minecraft:beetroot_seeds",
               "amount": 1
             },
             {
               "type": "projecte:item",
-              "tag": "c:seeds",
+              "id": "minecraft:bone_meal",
               "amount": 1
             }
           ]
@@ -1528,12 +1523,12 @@
             },
             {
               "type": "projecte:item",
-              "tag": "c:rods/blaze",
+              "id": "minecraft:soul_sand",
               "amount": 1
             },
             {
               "type": "projecte:item",
-              "tag": "minecraft:soul_fire_base_blocks",
+              "tag": "c:rods/blaze",
               "amount": 1
             }
           ]
@@ -1848,6 +1843,11 @@
           "ingredients": [
             {
               "type": "projecte:item",
+              "id": "goety:haunted_log",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
               "id": "goety:hunger_core",
               "amount": 1
             },
@@ -1869,11 +1869,6 @@
             {
               "type": "projecte:item",
               "tag": "c:gems/diamond",
-              "amount": 1
-            },
-            {
-              "type": "projecte:item",
-              "tag": "goety:haunted_logs",
               "amount": 1
             }
           ]
@@ -2080,6 +2075,11 @@
             },
             {
               "type": "projecte:item",
+              "id": "minecraft:beetroot_seeds",
+              "amount": 4
+            },
+            {
+              "type": "projecte:item",
               "id": "minecraft:bone_meal",
               "amount": 1
             },
@@ -2087,11 +2087,6 @@
               "type": "projecte:item",
               "id": "minecraft:sweet_berries",
               "amount": 1
-            },
-            {
-              "type": "projecte:item",
-              "tag": "c:seeds",
-              "amount": 4
             }
           ]
         },
@@ -2114,13 +2109,13 @@
             },
             {
               "type": "projecte:item",
-              "tag": "c:obsidian",
-              "amount": 1
+              "id": "minecraft:stone",
+              "amount": 2
             },
             {
               "type": "projecte:item",
-              "tag": "c:stone",
-              "amount": 2
+              "tag": "c:obsidian",
+              "amount": 1
             }
           ]
         },
@@ -2201,12 +2196,12 @@
             },
             {
               "type": "projecte:item",
-              "tag": "c:gems/lapis",
+              "id": "minecraft:soul_sand",
               "amount": 1
             },
             {
               "type": "projecte:item",
-              "tag": "minecraft:soul_fire_base_blocks",
+              "tag": "c:gems/lapis",
               "amount": 1
             }
           ]
@@ -2386,12 +2381,12 @@
             },
             {
               "type": "projecte:item",
-              "id": "minecraft:wither_skeleton_skull",
+              "id": "minecraft:soul_sand",
               "amount": 1
             },
             {
               "type": "projecte:item",
-              "tag": "minecraft:soul_fire_base_blocks",
+              "id": "minecraft:wither_skeleton_skull",
               "amount": 1
             }
           ]
@@ -2560,7 +2555,7 @@
             },
             {
               "type": "projecte:item",
-              "tag": "c:stone",
+              "id": "minecraft:stone",
               "amount": 1
             },
             {
@@ -2633,6 +2628,11 @@
             },
             {
               "type": "projecte:item",
+              "id": "minecraft:acacia_log",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
               "tag": "c:gems/amethyst",
               "amount": 3
             },
@@ -2644,11 +2644,6 @@
             {
               "type": "projecte:item",
               "tag": "c:storage_blocks/lapis",
-              "amount": 1
-            },
-            {
-              "type": "projecte:item",
-              "tag": "minecraft:logs",
               "amount": 1
             }
           ]
@@ -2677,7 +2672,7 @@
             },
             {
               "type": "projecte:item",
-              "tag": "minecraft:soul_fire_base_blocks",
+              "id": "minecraft:soul_sand",
               "amount": 2
             }
           ]
@@ -3000,6 +2995,11 @@
             },
             {
               "type": "projecte:item",
+              "id": "goety:haunted_log",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
               "id": "goety:occult_fabric",
               "amount": 1
             },
@@ -3011,11 +3011,6 @@
             {
               "type": "projecte:item",
               "id": "minecraft:hay_block",
-              "amount": 1
-            },
-            {
-              "type": "projecte:item",
-              "tag": "goety:haunted_logs",
               "amount": 1
             }
           ]
@@ -3034,13 +3029,13 @@
             },
             {
               "type": "projecte:item",
-              "id": "minecraft:water_bucket",
-              "amount": 3
+              "id": "goety:haunted_log",
+              "amount": 1
             },
             {
               "type": "projecte:item",
-              "tag": "goety:haunted_logs",
-              "amount": 1
+              "id": "minecraft:water_bucket",
+              "amount": 3
             }
           ]
         },
@@ -3082,7 +3077,7 @@
           "ingredients": [
             {
               "type": "projecte:item",
-              "tag": "minecraft:saplings",
+              "id": "minecraft:acacia_sapling",
               "amount": 1
             }
           ]
@@ -3111,6 +3106,11 @@
             },
             {
               "type": "projecte:item",
+              "id": "minecraft:black_bed",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
               "id": "minecraft:clock",
               "amount": 1
             },
@@ -3132,11 +3132,6 @@
             {
               "type": "projecte:item",
               "tag": "c:slimeballs",
-              "amount": 1
-            },
-            {
-              "type": "projecte:item",
-              "tag": "minecraft:beds",
               "amount": 1
             }
           ]
@@ -3214,17 +3209,17 @@
             },
             {
               "type": "projecte:item",
+              "id": "minecraft:emerald",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
               "id": "minecraft:sculk_shrieker",
               "amount": 1
             },
             {
               "type": "projecte:item",
               "tag": "c:chests/ender",
-              "amount": 1
-            },
-            {
-              "type": "projecte:item",
-              "tag": "c:gems/emerald",
               "amount": 1
             }
           ]
@@ -3248,17 +3243,17 @@
             },
             {
               "type": "projecte:item",
+              "id": "minecraft:beef",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
               "id": "minecraft:rotten_flesh",
               "amount": 2
             },
             {
               "type": "projecte:item",
-              "tag": "goety:meat",
-              "amount": 1
-            },
-            {
-              "type": "projecte:item",
-              "tag": "minecraft:soul_fire_base_blocks",
+              "id": "minecraft:soul_sand",
               "amount": 1
             }
           ]
@@ -3553,7 +3548,7 @@
             },
             {
               "type": "projecte:item",
-              "tag": "goety:wildfire_ingredient",
+              "id": "minecraft:netherite_scrap",
               "amount": 1
             }
           ]
@@ -3659,6 +3654,11 @@
             },
             {
               "type": "projecte:item",
+              "id": "minecraft:cod",
+              "amount": 4
+            },
+            {
+              "type": "projecte:item",
               "id": "minecraft:nautilus_shell",
               "amount": 1
             },
@@ -3666,11 +3666,6 @@
               "type": "projecte:item",
               "id": "minecraft:tide_armor_trim_smithing_template",
               "amount": 1
-            },
-            {
-              "type": "projecte:item",
-              "tag": "minecraft:fishes",
-              "amount": 4
             }
           ]
         },
@@ -3794,12 +3789,12 @@
           "ingredients": [
             {
               "type": "projecte:item",
-              "id": "minecraft:sweet_berries",
+              "id": "minecraft:cod",
               "amount": 1
             },
             {
               "type": "projecte:item",
-              "tag": "minecraft:fishes",
+              "id": "minecraft:sweet_berries",
               "amount": 1
             }
           ]
@@ -4108,12 +4103,12 @@
             },
             {
               "type": "projecte:item",
-              "tag": "c:ingots/iron",
+              "id": "minecraft:beef",
               "amount": 1
             },
             {
               "type": "projecte:item",
-              "tag": "goety:meat",
+              "tag": "c:ingots/iron",
               "amount": 1
             }
           ]
@@ -4180,17 +4175,17 @@
             },
             {
               "type": "projecte:item",
+              "id": "minecraft:soul_sand",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
               "tag": "c:gems/amethyst",
               "amount": 1
             },
             {
               "type": "projecte:item",
               "tag": "c:storage_blocks/redstone",
-              "amount": 1
-            },
-            {
-              "type": "projecte:item",
-              "tag": "minecraft:soul_fire_base_blocks",
               "amount": 1
             }
           ]
@@ -4287,22 +4282,22 @@
             },
             {
               "type": "projecte:item",
+              "id": "minecraft:chiseled_stone_bricks",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
               "id": "minecraft:crossbow",
               "amount": 1
             },
             {
               "type": "projecte:item",
+              "id": "minecraft:emerald",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
               "id": "minecraft:map",
-              "amount": 1
-            },
-            {
-              "type": "projecte:item",
-              "tag": "c:gems/emerald",
-              "amount": 1
-            },
-            {
-              "type": "projecte:item",
-              "tag": "minecraft:stone_bricks",
               "amount": 1
             }
           ]
@@ -4321,22 +4316,22 @@
             },
             {
               "type": "projecte:item",
+              "id": "minecraft:pink_terracotta",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
+              "id": "minecraft:red_sandstone",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
               "id": "minecraft:tnt",
               "amount": 1
             },
             {
               "type": "projecte:item",
               "tag": "c:ingots/gold",
-              "amount": 1
-            },
-            {
-              "type": "projecte:item",
-              "tag": "c:sandstone",
-              "amount": 1
-            },
-            {
-              "type": "projecte:item",
-              "tag": "minecraft:terracotta",
               "amount": 1
             }
           ]
@@ -4491,7 +4486,17 @@
           "ingredients": [
             {
               "type": "projecte:item",
+              "id": "minecraft:blackstone",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
               "id": "minecraft:map",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
+              "id": "minecraft:porkchop",
               "amount": 1
             },
             {
@@ -4502,16 +4507,6 @@
             {
               "type": "projecte:item",
               "tag": "c:storage_blocks/quartz",
-              "amount": 1
-            },
-            {
-              "type": "projecte:item",
-              "tag": "goety:full_blackstone_craft",
-              "amount": 1
-            },
-            {
-              "type": "projecte:item",
-              "tag": "goety:hoglin_meat",
               "amount": 1
             }
           ]
@@ -4545,7 +4540,7 @@
             },
             {
               "type": "projecte:item",
-              "tag": "minecraft:soul_fire_base_blocks",
+              "id": "minecraft:soul_sand",
               "amount": 1
             }
           ]
@@ -4557,6 +4552,11 @@
           },
           "count": 1,
           "ingredients": [
+            {
+              "type": "projecte:item",
+              "id": "goety:highrock",
+              "amount": 1
+            },
             {
               "type": "projecte:item",
               "id": "minecraft:map",
@@ -4574,11 +4574,6 @@
             },
             {
               "type": "projecte:item",
-              "tag": "goety:full_highrock_craft",
-              "amount": 1
-            },
-            {
-              "type": "projecte:item",
               "tag": "goety:full_silt_craft",
               "amount": 1
             }
@@ -4593,6 +4588,11 @@
           "ingredients": [
             {
               "type": "projecte:item",
+              "id": "minecraft:black_banner",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
               "id": "minecraft:carved_pumpkin",
               "amount": 1
             },
@@ -4603,17 +4603,12 @@
             },
             {
               "type": "projecte:item",
+              "id": "minecraft:emerald",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
               "id": "minecraft:map",
-              "amount": 1
-            },
-            {
-              "type": "projecte:item",
-              "tag": "c:gems/emerald",
-              "amount": 1
-            },
-            {
-              "type": "projecte:item",
-              "tag": "minecraft:banners",
               "amount": 1
             }
           ]
@@ -4625,6 +4620,11 @@
           },
           "count": 1,
           "ingredients": [
+            {
+              "type": "projecte:item",
+              "id": "goety:crag_bricks",
+              "amount": 1
+            },
             {
               "type": "projecte:item",
               "id": "goety:gold_candlestick",
@@ -4642,11 +4642,6 @@
             },
             {
               "type": "projecte:item",
-              "tag": "goety:full_crag_craft",
-              "amount": 1
-            },
-            {
-              "type": "projecte:item",
               "tag": "goety:full_silt_craft",
               "amount": 1
             }
@@ -4661,27 +4656,27 @@
           "ingredients": [
             {
               "type": "projecte:item",
+              "id": "goety:crag_bricks",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
+              "id": "minecraft:bookshelf",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
+              "id": "minecraft:emerald",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
               "id": "minecraft:map",
               "amount": 1
             },
             {
               "type": "projecte:item",
-              "tag": "c:bookshelves",
-              "amount": 1
-            },
-            {
-              "type": "projecte:item",
               "tag": "c:gems/amethyst",
-              "amount": 1
-            },
-            {
-              "type": "projecte:item",
-              "tag": "c:gems/emerald",
-              "amount": 1
-            },
-            {
-              "type": "projecte:item",
-              "tag": "goety:full_crag_craft",
               "amount": 1
             }
           ]
@@ -4695,7 +4690,17 @@
           "ingredients": [
             {
               "type": "projecte:item",
+              "id": "goety:haunted_log",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
               "id": "goety:spider_egg",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
+              "id": "minecraft:beef",
               "amount": 1
             },
             {
@@ -4706,16 +4711,6 @@
             {
               "type": "projecte:item",
               "id": "minecraft:map",
-              "amount": 1
-            },
-            {
-              "type": "projecte:item",
-              "tag": "c:raw_meat",
-              "amount": 1
-            },
-            {
-              "type": "projecte:item",
-              "tag": "goety:haunted_logs",
               "amount": 1
             }
           ]
@@ -4908,17 +4903,17 @@
           "ingredients": [
             {
               "type": "projecte:item",
+              "id": "minecraft:brown_mushroom",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
               "id": "minecraft:clock",
               "amount": 1
             },
             {
               "type": "projecte:item",
               "id": "minecraft:netherrack",
-              "amount": 1
-            },
-            {
-              "type": "projecte:item",
-              "tag": "c:mushrooms",
               "amount": 1
             }
           ]
@@ -4956,17 +4951,17 @@
           "ingredients": [
             {
               "type": "projecte:item",
+              "id": "minecraft:cod",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
               "id": "minecraft:honeycomb",
               "amount": 1
             },
             {
               "type": "projecte:item",
               "id": "minecraft:sweet_berries",
-              "amount": 1
-            },
-            {
-              "type": "projecte:item",
-              "tag": "minecraft:fishes",
               "amount": 1
             }
           ]
@@ -4980,13 +4975,13 @@
           "ingredients": [
             {
               "type": "projecte:item",
-              "tag": "c:bones",
-              "amount": 2
+              "id": "minecraft:beef",
+              "amount": 1
             },
             {
               "type": "projecte:item",
-              "tag": "goety:meat",
-              "amount": 1
+              "tag": "c:bones",
+              "amount": 2
             }
           ]
         },
@@ -5332,17 +5327,17 @@
           "ingredients": [
             {
               "type": "projecte:item",
+              "id": "minecraft:cod",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
               "id": "minecraft:sea_pickle",
               "amount": 1
             },
             {
               "type": "projecte:item",
               "tag": "c:bones",
-              "amount": 1
-            },
-            {
-              "type": "projecte:item",
-              "tag": "minecraft:fishes",
               "amount": 1
             }
           ]
@@ -5380,17 +5375,17 @@
           "ingredients": [
             {
               "type": "projecte:item",
+              "id": "minecraft:beef",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
               "tag": "c:bones",
               "amount": 1
             },
             {
               "type": "projecte:item",
               "tag": "c:gunpowder",
-              "amount": 1
-            },
-            {
-              "type": "projecte:item",
-              "tag": "goety:meat",
               "amount": 1
             }
           ]
@@ -5443,12 +5438,12 @@
             },
             {
               "type": "projecte:item",
-              "tag": "c:gems/amethyst",
+              "id": "minecraft:stone",
               "amount": 1
             },
             {
               "type": "projecte:item",
-              "tag": "c:stone",
+              "tag": "c:gems/amethyst",
               "amount": 1
             }
           ]
@@ -5491,17 +5486,17 @@
             },
             {
               "type": "projecte:item",
+              "id": "goety:haunted_log",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
               "id": "goety:hunger_core",
               "amount": 1
             },
             {
               "type": "projecte:item",
               "id": "goety:savage_tooth",
-              "amount": 1
-            },
-            {
-              "type": "projecte:item",
-              "tag": "goety:haunted_logs",
               "amount": 1
             }
           ]
@@ -5577,13 +5572,13 @@
           "ingredients": [
             {
               "type": "projecte:item",
-              "tag": "c:bones",
-              "amount": 2
+              "id": "minecraft:cod",
+              "amount": 1
             },
             {
               "type": "projecte:item",
-              "tag": "minecraft:fishes",
-              "amount": 1
+              "tag": "c:bones",
+              "amount": 2
             }
           ]
         },
@@ -5649,17 +5644,17 @@
           "ingredients": [
             {
               "type": "projecte:item",
+              "id": "minecraft:beef",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
               "tag": "c:bones",
               "amount": 1
             },
             {
               "type": "projecte:item",
               "tag": "c:ingots/copper",
-              "amount": 1
-            },
-            {
-              "type": "projecte:item",
-              "tag": "goety:meat",
               "amount": 1
             }
           ]
@@ -5758,17 +5753,17 @@
           "ingredients": [
             {
               "type": "projecte:item",
+              "id": "minecraft:beef",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
               "id": "minecraft:ice",
               "amount": 1
             },
             {
               "type": "projecte:item",
               "tag": "c:bones",
-              "amount": 1
-            },
-            {
-              "type": "projecte:item",
-              "tag": "goety:meat",
               "amount": 1
             }
           ]
@@ -5971,7 +5966,7 @@
             },
             {
               "type": "projecte:item",
-              "tag": "minecraft:leaves",
+              "id": "minecraft:acacia_leaves",
               "amount": 1
             }
           ]
@@ -6126,17 +6121,17 @@
             },
             {
               "type": "projecte:item",
+              "id": "minecraft:charcoal",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
               "id": "minecraft:piston",
               "amount": 1
             },
             {
               "type": "projecte:item",
               "id": "minecraft:tnt",
-              "amount": 1
-            },
-            {
-              "type": "projecte:item",
-              "tag": "minecraft:coals",
               "amount": 1
             }
           ]
@@ -6373,6 +6368,11 @@
             },
             {
               "type": "projecte:item",
+              "id": "minecraft:candle",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
               "id": "minecraft:sculk_catalyst",
               "amount": 1
             },
@@ -6389,11 +6389,6 @@
             {
               "type": "projecte:item",
               "id": "minecraft:zombie_head",
-              "amount": 1
-            },
-            {
-              "type": "projecte:item",
-              "tag": "minecraft:candles",
               "amount": 1
             }
           ]
@@ -6586,6 +6581,11 @@
           "ingredients": [
             {
               "type": "projecte:item",
+              "id": "minecraft:nether_wart_block",
+              "amount": 2
+            },
+            {
+              "type": "projecte:item",
               "tag": "c:ingots/gold",
               "amount": 1
             },
@@ -6603,11 +6603,6 @@
               "type": "projecte:item",
               "tag": "goety:nether_robe_upgrade",
               "amount": 1
-            },
-            {
-              "type": "projecte:item",
-              "tag": "minecraft:wart_blocks",
-              "amount": 2
             }
           ]
         },
@@ -6735,17 +6730,17 @@
             },
             {
               "type": "projecte:item",
+              "id": "minecraft:emerald",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
               "id": "minecraft:sculk_catalyst",
               "amount": 1
             },
             {
               "type": "projecte:item",
-              "tag": "c:gems/emerald",
-              "amount": 1
-            },
-            {
-              "type": "projecte:item",
-              "tag": "minecraft:soul_fire_base_blocks",
+              "id": "minecraft:soul_sand",
               "amount": 1
             }
           ]
@@ -7083,7 +7078,7 @@
             },
             {
               "type": "projecte:item",
-              "tag": "goety:slab_blackstone_craft",
+              "id": "minecraft:blackstone_slab",
               "amount": 3
             }
           ]
@@ -7155,7 +7150,7 @@
             },
             {
               "type": "projecte:item",
-              "tag": "goety:slab_deepslate_craft",
+              "id": "minecraft:deepslate_brick_slab",
               "amount": 3
             }
           ]
@@ -7203,7 +7198,7 @@
             },
             {
               "type": "projecte:item",
-              "tag": "goety:slab_highrock_craft",
+              "id": "goety:highrock_brick_slab",
               "amount": 3
             }
           ]
@@ -7275,7 +7270,7 @@
             },
             {
               "type": "projecte:item",
-              "tag": "goety:slab_ominous_stone_craft",
+              "id": "goety:ominous_stone_brick_slab",
               "amount": 3
             }
           ]
@@ -7516,6 +7511,11 @@
             },
             {
               "type": "projecte:item",
+              "id": "minecraft:red_sand",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
               "tag": "c:ender_pearls",
               "amount": 1
             },
@@ -7527,11 +7527,6 @@
             {
               "type": "projecte:item",
               "tag": "c:ingots/gold",
-              "amount": 1
-            },
-            {
-              "type": "projecte:item",
-              "tag": "c:sand",
               "amount": 1
             }
           ]
@@ -7904,6 +7899,11 @@
             },
             {
               "type": "projecte:item",
+              "id": "minecraft:soul_sand",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
               "tag": "c:cobblestone/mossy",
               "amount": 1
             },
@@ -7916,11 +7916,6 @@
               "type": "projecte:item",
               "tag": "goety:shade_stone",
               "amount": 2
-            },
-            {
-              "type": "projecte:item",
-              "tag": "minecraft:soul_fire_base_blocks",
-              "amount": 1
             }
           ]
         },
@@ -7958,13 +7953,13 @@
             },
             {
               "type": "projecte:item",
-              "tag": "goety:shade_stone",
-              "amount": 2
+              "id": "minecraft:soul_sand",
+              "amount": 1
             },
             {
               "type": "projecte:item",
-              "tag": "minecraft:soul_fire_base_blocks",
-              "amount": 1
+              "tag": "goety:shade_stone",
+              "amount": 2
             }
           ]
         },
@@ -7977,7 +7972,7 @@
           "ingredients": [
             {
               "type": "projecte:item",
-              "tag": "c:stone",
+              "id": "minecraft:stone",
               "amount": 1
             }
           ]
@@ -8059,7 +8054,7 @@
           "ingredients": [
             {
               "type": "projecte:item",
-              "tag": "c:sandstone",
+              "id": "minecraft:red_sandstone",
               "amount": 1
             }
           ]
@@ -8088,7 +8083,7 @@
             },
             {
               "type": "projecte:item",
-              "tag": "minecraft:soul_fire_base_blocks",
+              "id": "minecraft:soul_sand",
               "amount": 3
             }
           ]
@@ -8350,7 +8345,7 @@
             },
             {
               "type": "projecte:item",
-              "tag": "minecraft:soul_fire_base_blocks",
+              "id": "minecraft:soul_sand",
               "amount": 1
             }
           ]
@@ -8388,7 +8383,7 @@
           "ingredients": [
             {
               "type": "projecte:item",
-              "tag": "goety:steepable_wood",
+              "id": "goety:pine_wood",
               "amount": 1
             }
           ]
@@ -8616,6 +8611,11 @@
             },
             {
               "type": "projecte:item",
+              "id": "minecraft:acacia_boat",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
               "id": "minecraft:lead",
               "amount": 1
             },
@@ -8642,11 +8642,6 @@
             {
               "type": "projecte:item",
               "tag": "c:ingots/iron",
-              "amount": 1
-            },
-            {
-              "type": "projecte:item",
-              "tag": "goety:boats",
               "amount": 1
             }
           ]
@@ -9699,7 +9694,7 @@
             },
             {
               "type": "projecte:item",
-              "tag": "minecraft:logs",
+              "id": "minecraft:acacia_log",
               "amount": 2
             }
           ]
@@ -9723,12 +9718,12 @@
             },
             {
               "type": "projecte:item",
-              "tag": "minecraft:leaves",
+              "id": "minecraft:acacia_leaves",
               "amount": 2
             },
             {
               "type": "projecte:item",
-              "tag": "minecraft:logs",
+              "id": "minecraft:acacia_log",
               "amount": 2
             }
           ]
@@ -9762,6 +9757,11 @@
             },
             {
               "type": "projecte:item",
+              "id": "minecraft:acacia_log",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
               "id": "minecraft:fermented_spider_eye",
               "amount": 1
             },
@@ -9778,11 +9778,6 @@
             {
               "type": "projecte:item",
               "tag": "c:storage_blocks/lapis",
-              "amount": 1
-            },
-            {
-              "type": "projecte:item",
-              "tag": "minecraft:logs",
               "amount": 1
             }
           ]
@@ -10118,7 +10113,7 @@
             },
             {
               "type": "projecte:item",
-              "tag": "c:ingots/gold",
+              "id": "minecraft:gold_ingot",
               "amount": 2
             }
           ]
