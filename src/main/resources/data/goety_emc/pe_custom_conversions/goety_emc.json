@@ -729,6 +729,9 @@
             {
               "type": "projecte:item",
               "id": "minecraft:goat_horn",
+              "data": {
+                "minecraft:instrument": "minecraft:feel_goat_horn"
+              },
               "amount": 1
             },
             {
@@ -1097,6 +1100,11 @@
             },
             {
               "type": "projecte:item",
+              "tag": "c:storage_blocks/amethyst",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
               "tag": "minecraft:soul_fire_base_blocks",
               "amount": 1
             }
@@ -1147,6 +1155,11 @@
             {
               "type": "projecte:item",
               "id": "minecraft:shield",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
+              "tag": "goety:rotting_focus",
               "amount": 1
             }
           ]
@@ -1898,6 +1911,11 @@
             },
             {
               "type": "projecte:item",
+              "tag": "c:storage_blocks/diamond",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
               "tag": "c:storage_blocks/iron",
               "amount": 2
             }
@@ -2184,6 +2202,11 @@
             {
               "type": "projecte:item",
               "tag": "c:gems/lapis",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
+              "tag": "minecraft:soul_fire_base_blocks",
               "amount": 1
             }
           ]
@@ -2712,6 +2735,11 @@
             },
             {
               "type": "projecte:item",
+              "tag": "c:storage_blocks/gold",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
               "tag": "c:storage_blocks/iron",
               "amount": 2
             }
@@ -2848,7 +2876,7 @@
             {
               "type": "projecte:item",
               "tag": "c:leather",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -3008,6 +3036,11 @@
               "type": "projecte:item",
               "id": "minecraft:water_bucket",
               "amount": 3
+            },
+            {
+              "type": "projecte:item",
+              "tag": "goety:haunted_logs",
+              "amount": 1
             }
           ]
         },
@@ -3032,6 +3065,11 @@
               "type": "projecte:item",
               "tag": "c:ingots/gold",
               "amount": 4
+            },
+            {
+              "type": "projecte:item",
+              "tag": "goety:haunted_glasses",
+              "amount": 1
             }
           ]
         },
@@ -3419,7 +3457,7 @@
             {
               "type": "projecte:item",
               "tag": "c:storage_blocks/iron",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -3776,7 +3814,7 @@
             {
               "type": "projecte:item",
               "tag": "c:bones",
-              "amount": 4
+              "amount": 5
             }
           ]
         },
@@ -4834,6 +4872,11 @@
               "type": "projecte:item",
               "id": "goety:warlock_sash",
               "amount": 1
+            },
+            {
+              "type": "projecte:item",
+              "tag": "c:ingots/netherite",
+              "amount": 1
             }
           ]
         },
@@ -4844,6 +4887,11 @@
           },
           "count": 1,
           "ingredients": [
+            {
+              "type": "projecte:item",
+              "tag": "c:ingots/netherite",
+              "amount": 1
+            },
             {
               "type": "projecte:item",
               "tag": "goety:sabbath_ritual",
@@ -4934,6 +4982,11 @@
               "type": "projecte:item",
               "tag": "c:bones",
               "amount": 2
+            },
+            {
+              "type": "projecte:item",
+              "tag": "goety:meat",
+              "amount": 1
             }
           ]
         },
@@ -4991,6 +5044,11 @@
             {
               "type": "projecte:item",
               "id": "minecraft:ender_eye",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
+              "tag": "c:bones",
               "amount": 1
             }
           ]
@@ -5329,6 +5387,11 @@
               "type": "projecte:item",
               "tag": "c:gunpowder",
               "amount": 1
+            },
+            {
+              "type": "projecte:item",
+              "tag": "goety:meat",
+              "amount": 1
             }
           ]
         },
@@ -5381,6 +5444,11 @@
             {
               "type": "projecte:item",
               "tag": "c:gems/amethyst",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
+              "tag": "c:stone",
               "amount": 1
             }
           ]
@@ -5454,6 +5522,11 @@
               "type": "projecte:item",
               "tag": "c:gems/amethyst",
               "amount": 1
+            },
+            {
+              "type": "projecte:item",
+              "tag": "c:storage_blocks/redstone",
+              "amount": 1
             }
           ]
         },
@@ -5473,6 +5546,25 @@
               "type": "projecte:item",
               "id": "minecraft:bow",
               "amount": 1
+            },
+            {
+              "type": "projecte:item",
+              "tag": "c:bones",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "output": {
+            "type": "projecte:item",
+            "id": "goety:jei_dummy/none"
+          },
+          "count": 1,
+          "ingredients": [
+            {
+              "type": "projecte:item",
+              "tag": "c:bones",
+              "amount": 3
             }
           ]
         },
@@ -5487,20 +5579,11 @@
               "type": "projecte:item",
               "tag": "c:bones",
               "amount": 2
-            }
-          ]
-        },
-        {
-          "output": {
-            "type": "projecte:item",
-            "id": "goety:jei_dummy/none"
-          },
-          "count": 1,
-          "ingredients": [
+            },
             {
               "type": "projecte:item",
-              "tag": "c:bones",
-              "amount": 2
+              "tag": "minecraft:fishes",
+              "amount": 1
             }
           ]
         },
@@ -5547,6 +5630,11 @@
             },
             {
               "type": "projecte:item",
+              "tag": "c:glass",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
               "tag": "c:ingots/copper",
               "amount": 1
             }
@@ -5568,6 +5656,11 @@
               "type": "projecte:item",
               "tag": "c:ingots/copper",
               "amount": 1
+            },
+            {
+              "type": "projecte:item",
+              "tag": "goety:meat",
+              "amount": 1
             }
           ]
         },
@@ -5580,12 +5673,15 @@
           "ingredients": [
             {
               "type": "projecte:item",
-              "id": "minecraft:goat_horn",
+              "id": "minecraft:wheat",
               "amount": 1
             },
             {
               "type": "projecte:item",
-              "id": "minecraft:wheat",
+              "id": "minecraft:goat_horn",
+              "data": {
+                "minecraft:instrument": "minecraft:feel_goat_horn"
+              },
               "amount": 1
             },
             {
@@ -5669,6 +5765,11 @@
               "type": "projecte:item",
               "tag": "c:bones",
               "amount": 1
+            },
+            {
+              "type": "projecte:item",
+              "tag": "goety:meat",
+              "amount": 1
             }
           ]
         },
@@ -5682,6 +5783,11 @@
             {
               "type": "projecte:item",
               "id": "minecraft:stone_sword",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
+              "tag": "c:bones",
               "amount": 1
             }
           ]
@@ -6495,6 +6601,11 @@
             },
             {
               "type": "projecte:item",
+              "tag": "goety:nether_robe_upgrade",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
               "tag": "minecraft:wart_blocks",
               "amount": 2
             }
@@ -6842,6 +6953,11 @@
             {
               "type": "projecte:item",
               "tag": "c:ender_pearls",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
+              "tag": "c:gems/quartz",
               "amount": 1
             },
             {
@@ -7315,6 +7431,11 @@
               "type": "projecte:item",
               "tag": "c:obsidian",
               "amount": 4
+            },
+            {
+              "type": "projecte:item",
+              "tag": "c:storage_blocks/redstone",
+              "amount": 1
             }
           ]
         },
@@ -7367,6 +7488,11 @@
             {
               "type": "projecte:item",
               "tag": "c:gems/quartz",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
+              "tag": "c:storage_blocks/jade",
               "amount": 1
             }
           ]
@@ -7783,6 +7909,11 @@
             },
             {
               "type": "projecte:item",
+              "tag": "goety:rotting_focus",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
               "tag": "goety:shade_stone",
               "amount": 2
             },
@@ -8108,6 +8239,16 @@
             {
               "type": "projecte:item",
               "id": "goety:empty_focus",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
+              "id": "minecraft:potion",
+              "data": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:healing"
+                }
+              },
               "amount": 1
             },
             {
@@ -8598,7 +8739,7 @@
             {
               "type": "projecte:item",
               "tag": "c:leather",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -8622,7 +8763,7 @@
             {
               "type": "projecte:item",
               "tag": "c:leather",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -8728,12 +8869,15 @@
             },
             {
               "type": "projecte:item",
-              "id": "minecraft:goat_horn",
+              "id": "minecraft:sugar",
               "amount": 1
             },
             {
               "type": "projecte:item",
-              "id": "minecraft:sugar",
+              "id": "minecraft:goat_horn",
+              "data": {
+                "minecraft:instrument": "minecraft:feel_goat_horn"
+              },
               "amount": 1
             },
             {
@@ -8920,6 +9064,14 @@
               "type": "projecte:item",
               "id": "goety:forbidden_piece",
               "amount": 4
+            },
+            {
+              "type": "projecte:item",
+              "id": "goety:unholy_blood",
+              "data": {
+                "minecraft:custom_data": "{Pure:1b}"
+              },
+              "amount": 1
             }
           ]
         },
@@ -9185,7 +9337,7 @@
             {
               "type": "projecte:item",
               "tag": "c:ender_pearls",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -9436,6 +9588,16 @@
             {
               "type": "projecte:item",
               "id": "goety:wind_blast_focus",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
+              "id": "minecraft:potion",
+              "data": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:weakness"
+                }
+              },
               "amount": 1
             }
           ]
@@ -9724,6 +9886,16 @@
               "type": "projecte:item",
               "id": "minecraft:orange_dye",
               "amount": 1
+            },
+            {
+              "type": "projecte:item",
+              "id": "minecraft:potion",
+              "data": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:slow_falling"
+                }
+              },
+              "amount": 1
             }
           ]
         },
@@ -9916,6 +10088,92 @@
               "type": "projecte:item",
               "id": "minecraft:smooth_stone",
               "amount": 3
+            }
+          ]
+        },
+        {
+          "output": {
+            "type": "projecte:item",
+            "id": "goety:blazing_horn"
+          },
+          "count": 1,
+          "ingredients": [
+            {
+              "type": "projecte:item",
+              "id": "minecraft:blaze_powder",
+              "amount": 4
+            },
+            {
+              "type": "projecte:item",
+              "id": "minecraft:goat_horn",
+              "data": {
+                "minecraft:instrument": "minecraft:feel_goat_horn"
+              },
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
+              "id": "minecraft:netherite_scrap",
+              "amount": 2
+            },
+            {
+              "type": "projecte:item",
+              "tag": "c:ingots/gold",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "output": {
+            "type": "projecte:item",
+            "id": "goety:command_horn"
+          },
+          "count": 1,
+          "ingredients": [
+            {
+              "type": "projecte:item",
+              "id": "goety:order_focus",
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
+              "id": "goety:cursed_ingot",
+              "amount": 5
+            },
+            {
+              "type": "projecte:item",
+              "id": "minecraft:goat_horn",
+              "data": {
+                "minecraft:instrument": "minecraft:feel_goat_horn"
+              },
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "output": {
+            "type": "projecte:item",
+            "id": "goety:raiding_horn"
+          },
+          "count": 1,
+          "ingredients": [
+            {
+              "type": "projecte:item",
+              "id": "goety:pale_steel_ingot",
+              "amount": 5
+            },
+            {
+              "type": "projecte:item",
+              "id": "minecraft:goat_horn",
+              "data": {
+                "minecraft:instrument": "minecraft:feel_goat_horn"
+              },
+              "amount": 1
+            },
+            {
+              "type": "projecte:item",
+              "id": "goety:savage_tooth",
+              "amount": 1
             }
           ]
         }

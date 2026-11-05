@@ -56,12 +56,12 @@
 
 - `_research/v1211-hosts/server/` と `_research/v1201-hosts/server/` の `mods/`・`server.properties`・`config/ProjectE/common.toml` は変更していない。`debugLogging` の TRUE 化は複製側のみ。
 
-## 実際の値（2026-11-05 再抽出、続き9）
+## 実際の値（2026-11-05 再抽出 2 回目：component/ホーン修正後）
 
-修正後 jar（NF 98cddd6e…、Forge eabdc9bb…、サーバー mods/ と SHA256 一致）を入れた状態で、
+修正後 jar（NF `2afaad4a…`、Forge `50caffc5…`、サーバー mods/ と SHA256 一致）を入れた状態で、
 両セルの `config/ProjectE/mapping.toml` を一時変更（1.21.1 `dumpToFile=true, usePregenerated=true`、
 1.20.1 `pregenerate=true`）→ `reload` → `stop` で `pregenerated_emc.json` を再生成し、最終値を読んだ。
-`Registered 2507 (1211) / 2641 (1201) EMC values.`。`Failed to read conversions` 0 件（両セル）。
+`Registered 2513 (1211) / 2653 (1201) EMC values.`。`Failed to read conversions` 0 件（両セル）。
 取り出し方法の検証（positive/negative control、両セル同一の結果）:
 
 - positive: `goety:ectoplasm` 256、`goety:cursed_ingot` 256（INFUSE）、
@@ -70,41 +70,34 @@
   `goety:apostle_spawn_egg`（SKIP）— 両セルで実値なし（意図どおり）。
 - 書込み `values.before`（1.21.1: 116、1.20.1: 104）は全件、実値と一致（mismatch 0）。
 
-### 件数表（実際の値）
+### 件数表（実際の値、2026-11-05 再抽出 2 回目）
+
+修正後 jar（NF `2afaad4a…`、Forge `50caffc5…`、サーバー mods/ と SHA256 一致）で
+`Registered 2513 (1211) / 2653 (1201) EMC values.`。`Failed to read conversions` 0 件（両セル）。
 
 | 分類 | 1.21.1 値あり/なし | 1.20.1 値あり/なし |
 |---|---|---|
 | PRIM | 126/0 | 131/0 |
-| INFUSE | 203/20 | 192/24 |
-| AUTO | 667/44 | 663/45 |
+| INFUSE | 206/17 | 199/17 |
+| AUTO | 670/41 | 667/41 |
 | GEAR | 10/29 | 13/28 |
 | ORE_BLOCK | 0/1 | 0/1 |
 | SKIP | 1/251 | 1/243 |
 | `?` | 36/38 | 26/37 |
-| 合計（rows） | 1044/382 | 1027/377 |
+| 合計（rows） | 1050/376 | 1040/364 |
 
-`pregenerated_emc.json` 全件 2507（1.21.1、リスト）/ 2641 キー（1.20.1、内 1 件だけ components 付き別キー）。
-`goety:` 値付き 1044（1.21.1）/ 1027（1.20.1 base id）。
+`pregenerated_emc.json` 全件 2311（1.21.1、リスト）/ 2653 キー（1.20.1）。
+`goety:` 値付き 1050（1.21.1）/ 1040（1.20.1 base id）。
 
 ### 「値なし」の内訳（分類と理由）
 
-- **意図して付けない**: GEAR 無値（29/28、錬成・状態保持系。そのうち 10/13 はバニラ作業台経路で自動導出値あり）、
-  ORE_BLOCK `jade_ore`（1/1）、SKIP（251/243、スポーン卵・バケツ等）、`?` の内「根拠なし」（38/37 の過半）。
-  `?` の値あり（36/26）は変換の材料として seed したもの（`ectoplasm` 等）で、実値を確認済み。
-- **AUTO 無値（44/45）の大半**: 1 未満の端数切り落とし（slab 等 13 件）＋、入力が無値の INFUSE/`?` に依存する
-  もの（`blazing_horn` `command_horn` `dark_scroll` `raiding_horn` `forbidden_fragment` 等）。入力側の未解決による連鎖で、
-  独立した不足ではない。
-- **「付くはずなのに付かない」— INFUSE 無値（20/24）**: 全件に変換は登録してある。
-  原因を実値で切り分けた: 変換の材料のうち ProjectE が未評価のもの
-  （`minecraft:elytra`、`minecraft:wither_skeleton_skull`、`minecraft:totem_of_undying`、`minecraft:dragon_head`、
-  `minecraft:ancient_debris`、GEAR 防具（`goety:black_iron_boots` 等）、`goety:void_bucket` 等）が1件でもあると
-  導出されない。PE1.1.0/1.0.1 の `data/projecte/tags/item/ignore_missing_emc.json` に載るバニラ品（`elytra` 等）は
-  ProjectE が意図的に未評価とし、こちらが seed すべき入力ではない。`alarming_charm`/`trembling_focus` は
-  1.20.1 では材料 `minecraft:goat_horn` が未評価のため、1.21.1 ではタグ側の値配置により未導出で、両セルとも
-  「材料が ProjectE 未評価のため未導出」（host 側の既存制約に起因。本アドオンの誤りではない）。
-  したがって、編集の対象となる「付くはずなのに付かない」は **0 件**（残る全件が PE 未評価材料による未導出で説明済み）。
-  種子を入れる箇所があるとすれば上記バニラ品だが、PE が意図的に区別している値をこちらが書き換えるのは行わないため、
-  現状を記録する。
+品ごとの全件表は付録 [`VERIFY_VALUELESS.md`](VERIFY_VALUELESS.md) に残す。ここでは理由ごとの件数だけ示す（AUTO・GEAR・`?`・ORE_BLOCK 全件に品ごと理由がある）。
+
+- **AUTO（41/41）**: 36 件は zero-floor（入力 1 のブロックを 3→6 枚・1→2 枚に割るため 1/6・1/2 が PE の long 化で 0 になる）＋、連鎖 5 件（`dark_scroll` は `totem_of_undying` が PE `ignore_missing_emc` で意図的無値、`forbidden_fragment`/`forbidden_grass`/`forbidden_scroll` は `forbidden_piece`（`wither_skeleton_skull` 連鎖）、`soiled_cobbled_end_stone_heavy` は `end_soil_debris` の floor 0 連鎖）。前回「AUTO 大半が端数＋依存」の要約はこの分解の前に置き換える。
+- **GEAR（29/28）**: 全件 stateful として意図して付けない（VALUE_DECISION rule 5、Hexerei witch armour と同じ）。バニラ作業台で作れる 10/13 件は自動で値あり（付録に列挙）。残りは ritual のみで `groups` に転写しない（stateful）か、レシピ・loot ともに無い入手不可品。
+- **`?`（38/37）**: 世世代ブロック系はバニラ作業台レシピを持つが無値の `void_bottle` / `end_mineral_bottle` / `end_dirt` 等に連鎖し、それらは loot にも無いため seed しない（Hexerei の no-source `?` 規則）。残りはレシピ・loot・タグいずれからも根拠が出ない未判定で付けない。
+- **ORE_BLOCK（1/1）**: `jade_ore` はドロップ `jade`（512）に置く。
+- **「付くはずなのに付かない」**: 今回フォローアップ（VALUE_DECISION rule 8）で 12 品に値が付いた（horn 3＋連鎖、potion component 3＋連鎖、Forge `stash_urn`）。残りの INFUSE 17 件は全件 PE 未評価材料（`elytra`・`wither_skeleton_skull`・`totem_of_undying`・`dragon_head`・`ancient_debris`・GEAR 防具・`void_bucket` 等）による未導出で、PE `ignore_missing_emc`（1.21.1）または PE が意図的に未評価のバニラ品が根であり、seed すべき入力ではない。AUTO・GEAR・`?`・ORE_BLOCK の残る全件も上記の品ごと理由（floor・連鎖・stateful 政策・根拠なし・母岩政策）で説明済みであり、編集対象となる「付くはずなのに付かない」は **0 件**。
 
 ### 見込みとの差
 

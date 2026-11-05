@@ -219,6 +219,62 @@ INFUSE_TYPES = {
     "goety:brazier",
 }
 
+# Cheapest valued goat horn instrument (PE pregenerated 96 on both cells:
+# feel/seek/ponder/sing are 96, others 192). Bare ``minecraft:goat_horn``
+# (no instrument component) has no value in ``pregenerated_emc.json`` on
+# either cell, so recipes that ask for it cannot derive unless the
+# cheapest instrument variant is named. PE prices at the cheapest
+# route, so naming one 96 variant is the price, not an estimate.
+GOAT_HORN_INSTRUMENT = "minecraft:feel_goat_horn"
+
+
+def _ingredient_from_doc(x: dict) -> tuple | None:
+    """Translate one host ``ingredients`` entry to (kind, id, data).
+
+    ``kind`` is ``item`` / ``tag`` / ``item_data``. ``data`` is the
+    PE component / NBT payload for component-aware items, else ``None``.
+    Returns ``None`` for entries that must be ignored.
+    """
+    if not isinstance(x, dict):
+        return None
+    if "items" in x or "components" in x:
+        # NeoForge component ingredient: {"type":"neoforge:components",
+        # "items":["..."], "components":{...}}.
+        items = x.get("items")
+        comps = x.get("components") or {}
+        if isinstance(items, list) and len(items) == 1 and isinstance(comps, dict):
+            potion = ((comps.get("minecraft:potion_contents") or {}).get("potion")
+                      if isinstance(comps.get("minecraft:potion_contents"), dict)
+                      else None)
+            if isinstance(potion, str):
+                return ("item_data", items[0],
+                        {"minecraft:potion_contents": {"potion": potion}})
+            if comps:
+                return ("item_data", items[0], comps)
+            return ("item", items[0], None)
+        return None
+    if "item" in x:
+        ident = x["item"]
+        nbt = x.get("nbt")
+        if nbt:
+            try:
+                nbt_doc = json.loads(nbt)
+            except Exception:
+                nbt_doc = {}
+            if isinstance(nbt_doc.get("Potion"), str):
+                return ("item_data", ident, {"Potion": nbt_doc["Potion"]})
+            return ("item", ident, None)
+        if ident == "minecraft:goat_horn":
+            # Bare horn is unvalued in pregenerated (only instrument
+            # variants carry values); name the cheapest variant so the
+            # conversion can resolve at the PE cheapest-route price.
+            return ("item_data", ident,
+                    {"minecraft:instrument": GOAT_HORN_INSTRUMENT})
+        return ("item", ident, None)
+    if "tag" in x:
+        return ("tag", x["tag"], None)
+    return None
+
 
 def load_conversions(jar: str, prefix: str) -> tuple[list[dict], list[str]]:
     """Read non-vanilla recipes from the host jar. Returns (conversions, skipped).
@@ -262,41 +318,49 @@ def load_conversions(jar: str, prefix: str) -> tuple[list[dict], list[str]]:
                 # from a data-only add-on, and the id does not exist in the
                 # host jar for verify-values purposes.
                 continue
-            ings: list[tuple] = []  # (kind, id, amount)
+            ings: list[tuple] = []  # (kind, id, data, amount)
             raw = doc.get("ingredients", [])
             if isinstance(raw, dict):
                 raw = [raw]
             for x in raw:
                 if not isinstance(x, dict):
                     continue
-                if "item" in x:
-                    ings.append(("item", x["item"], 1))
-                elif "tag" in x:
-                    ings.append(("tag", x["tag"], 1))
+                got = _ingredient_from_doc(x)
+                if got is not None:
+                    ings.append((*got, 1))
             ing = doc.get("ingredient")
             if isinstance(ing, dict):
-                if "item" in ing:
-                    ings.append(("item", ing["item"], 1))
-                elif "tag" in ing:
-                    ings.append(("tag", ing["tag"], 1))
+                got = _ingredient_from_doc(ing)
+                if got is not None:
+                    ings.append((*got, 1))
             act = doc.get("activation_item")
-            if isinstance(act, dict) and "item" in act:
-                ings.append(("item", act["item"], 1))
+            if isinstance(act, dict):
+                got = _ingredient_from_doc(act)
+                if got is not None:
+                    ings.append((*got, 1))
             # Skip alternate recipes that need another mod's item.
-            ext = [i for k, i, _ in ings
-                   if k == "item" and i.split(":", 1)[0]
+            ext = [i for k, i, _, _ in ings
+                   if k in ("item", "item_data") and i.split(":", 1)[0]
                    not in ("goety", "minecraft")]
             if ext:
                 skipped.append(f"{out_id} <- {name.split('/')[-1]} ({ext[0]})")
                 continue
             agg: dict[tuple, int] = {}
-            for k, i, n in ings:
-                agg[(k, i)] = agg.get((k, i), 0) + n
-            ingredients = sorted(agg.items())
+            for k, i, data, n in ings:
+                key = (k, i, json.dumps(data, sort_keys=True) if data is not None else "")
+                agg[key] = agg.get(key, 0) + n
+                agg.setdefault(key, 0)
+            # keep the data payload for each aggregated key
+            data_by_key: dict[tuple, dict | None] = {}
+            for k, i, data, _ in ings:
+                key = (k, i, json.dumps(data, sort_keys=True) if data is not None else "")
+                data_by_key[key] = data
+            ingredients = sorted(agg.keys())
             convs.append({
                 "output": suffix,
                 "count": int(count),
-                "ingredients": [(k, i, n) for (k, i), n in ingredients],
+                "ingredients": [(k, i, data_by_key[(k, i, dkey)], agg[(k, i, dkey)])
+                                for (k, i, dkey) in ingredients],
                 "recipe": name,
                 "type": doc.get("type"),
             })
@@ -304,14 +368,108 @@ def load_conversions(jar: str, prefix: str) -> tuple[list[dict], list[str]]:
     return convs, skipped
 
 
+def _forge_item_key(ident: str, data: dict | None) -> str:
+    if data is None:
+        return ident
+    if "Potion" in data:
+        return f'{ident}{{Potion:"{data["Potion"]}"}}'
+    if "minecraft:instrument" in data:
+        return f'{ident}{{instrument:"{data["minecraft:instrument"]}"}}'
+    if "minecraft:potion_contents" in data:
+        inner = data["minecraft:potion_contents"]
+        return f'{ident}{{Potion:"{inner.get("potion", "")}"}}'
+    # Unrecognized data payload: fall back to the bare id (must resolve
+    # by itself) rather than emitting an unparseable key.
+    return ident
+
+
+def _goat_horn_data(forge: bool) -> tuple:
+    if forge:
+        return ("item_data", "minecraft:goat_horn",
+                {"minecraft:instrument": GOAT_HORN_INSTRUMENT})
+    return ("item_data", "minecraft:goat_horn",
+            {"minecraft:instrument": GOAT_HORN_INSTRUMENT})
+
+
+def extra_conversions(cell: str) -> list[dict]:
+    """Hand-added vanilla-recipe-workaround conversions.
+
+    These are vanilla ``crafting_shaped`` products whose value ProjectE
+    cannot derive on its own (component mismatch / missing tag), added as
+    explicit ``groups`` conversions at the recipe sum so the route cannot
+    print. They are not transcribed ritual products.
+    """
+    forge = cell == "forge"
+    horn = _goat_horn_data(forge)
+    gold_tag = "forge:ingots/gold" if forge else "c:ingots/gold"
+    convs: list[dict] = [
+        {
+            "output": "blazing_horn",
+            "count": 1,
+            "ingredients": [
+                ("item", "minecraft:blaze_powder", None, 4),
+                (*horn, 1),
+                ("item", "minecraft:netherite_scrap", None, 2),
+                ("tag", gold_tag, None, 2),
+            ],
+            "recipe": "manual:blazing_horn.json",
+            "type": "minecraft:crafting_shaped",
+        },
+        {
+            "output": "command_horn",
+            "count": 1,
+            "ingredients": [
+                ("item", "goety:order_focus", None, 1),
+                ("item", "goety:cursed_ingot", None, 5),
+                (*horn, 1),
+            ],
+            "recipe": "manual:command_horn.json",
+            "type": "minecraft:crafting_shaped",
+        },
+        {
+            "output": "raiding_horn",
+            "count": 1,
+            "ingredients": [
+                ("item", "goety:pale_steel_ingot", None, 5),
+                (*horn, 1),
+                ("item", "goety:savage_tooth", None, 1),
+            ],
+            "recipe": "manual:raiding_horn.json",
+            "type": "minecraft:crafting_shaped",
+        },
+    ]
+    if forge:
+        # Forge tag ``forge:ingots/brick`` is empty in the 1.20.1 host jar
+        # (no ``data/forge/tags/item/ingots/brick.json``), so PE cannot
+        # derive ``stash_urn`` even though ``minecraft:brick`` (16) is
+        # valued. Name the item directly at the recipe sum (4 brick +
+        # 1 emerald block = 147520, matching the 1.21.1 value).
+        convs.append({
+            "output": "stash_urn",
+            "count": 1,
+            "ingredients": [
+                ("item", "minecraft:brick", None, 4),
+                ("item", "minecraft:emerald_block", None, 1),
+            ],
+            "recipe": "manual:stash_urn.json",
+            "type": "minecraft:crafting_shaped",
+        })
+    return convs
+
+
 def nf_doc(convs: list[dict]) -> dict:
     conv = []
     for c in convs:
         ingredients = []
-        for kind, ident, amount in c["ingredients"]:
+        for kind, ident, data, amount in c["ingredients"]:
             if kind == "item":
                 ingredients.append({
                     "type": "projecte:item", "id": ident, "amount": amount,
+                })
+            elif kind == "item_data":
+                ingredients.append({
+                    "type": "projecte:item", "id": ident, "data": data,
+                    "amount": amount,
                 })
             else:
                 ingredients.append({
@@ -340,8 +498,10 @@ def forge_doc(convs: list[dict]) -> dict:
     conv = []
     for c in convs:
         ingredients = {}
-        for kind, ident, amount in c["ingredients"]:
-            key = f"#{ident}" if kind == "tag" else ident
+        for kind, ident, data, amount in c["ingredients"]:
+            key = f"#{ident}" if kind == "tag" else (
+                _forge_item_key(ident, data) if kind == "item_data" else ident
+            )
             ingredients[key] = ingredients.get(key, 0) + amount
         conv.append({
             "output": f"goety:{c['output']}",
@@ -416,6 +576,8 @@ def main() -> None:
             sys.exit(1)
     convs_nf, skip_nf = load_conversions(JAR_NF, "data/goety/recipe/")
     convs_forge, skip_forge = load_conversions(JAR_FORGE, "data/goety/recipes/")
+    convs_nf = convs_nf + extra_conversions("nf")
+    convs_forge = convs_forge + extra_conversions("forge")
     errors = check(convs_nf, convs_forge)
     if errors:
         print("\n".join(errors))

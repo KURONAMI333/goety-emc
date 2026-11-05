@@ -62,7 +62,7 @@ amethyst_gems 32 (c:gems/amethyst), ghast_tear 4096, echo/eye/varied gem bands.
    the same output still has its base conversion. Convert rituals that produce
    entities (no item result) are not conversions. The cursed infuser swap
    pairs (dark_robe <-> fancy, etc.) are 1:1 conversions.
-   Counts: 319 conversions on 1.21.1, 309 on 1.20.1 (280 + 29 legacy string-result cursed_infuser_recipes; 2 cross-mod results skipped: cobbled_dirt->caverns_and_chasms:rocky_dirt, and its reverse).
+   Counts: 322 conversions on 1.21.1, 313 on 1.20.1 (280 + 29 legacy string-result cursed_infuser_recipes; 2 cross-mod results skipped: cobbled_dirt->caverns_and_chasms:rocky_dirt, and its reverse).
 
 4. **Seeds.** `?` items that appear as a conversion ingredient or activation
    (`ectoplasm`, `shadow_essence`, `spirit_fabric`, `unholy_blood`, `void_echo`,
@@ -92,6 +92,41 @@ amethyst_gems 32 (c:gems/amethyst), ghast_tear 4096, echo/eye/varied gem bands.
    output (asserted in `check()`). Music discs were the one A-finding and
    were removed on Forge (rule 2).
 
+8. **Component-aware ingredients and vanilla workarounds (2026-11-05 followup).**
+   Three ritual recipes ask for a component-specific potion
+   (`soul_heal_focus` = healing, `weakening_focus` = weakness,
+   `wind_robe` = slow_falling). On NeoForge the host writes
+   `neoforge:components` (``items: [minecraft:potion]`` + ``potion_contents``);
+   the old generator dropped those entries entirely, so the NeoForge
+   conversions were undervalued (missing the potion). On Forge the host
+   writes `forge:nbt` (`Potion` in NBT); the old generator flattened them
+   to bare `minecraft:potion`, which has no value, so the Forge
+   conversions never derived (and chained `storm_robe` / `soul_healer`
+   failed too). The generator now keeps the component/NBT: NeoForge
+   emits `{"type":"projecte:item","id":"minecraft:potion","data":{"minecraft:potion_contents":{"potion":...}}}`,
+   Forge emits `minecraft:potion{Potion:"..."}` keys (PE1.0.1's own
+   format for mud, verified in its ``defaults.json``). No ESTIMATE: the
+   potion values are ProjectE's own (healing 619, weakness 59,
+   slow_falling 73 on both cells).
+   Bare `minecraft:goat_horn` (used by `alarming_charm`, `trembling_focus`
+   and the three horn crafting recipes) also has no value in
+   ``pregenerated_emc.json`` on either cell: only the eight
+   instrument-component variants are valued (feel/seek/ponder/sing 96,
+   others 192). The generator therefore names the cheapest variant
+   (`minecraft:feel_goat_horn`, 96) in those conversions; PE prices at
+   the cheapest route, so the sum is exact, not an estimate. The
+   remaining vanilla-crafting horns (`blazing_horn` 4/2/2/1,
+   `command_horn` 5/1/1, `raiding_horn` 5/1/1 by pattern count) are
+   added as explicit `groups` conversions (same treatment as Hexerei's
+   boat workaround); they were derivable from valued ingredients except
+   the bare horn, so they are "should be valued" fixes, not seed
+   additions. On Forge only, `stash_urn` (4x `minecraft:brick` + 1x
+   `minecraft:emerald_block` = 147520) is added the same way: the Forge
+   tag `forge:ingots/brick` has no file in the 1.20.1 host jar
+   (empty tag), so PE cannot derive it although `minecraft:brick` (16)
+   is valued and the NeoForge cell derives 147520. `extra_conversions()`
+   in `tools/generate_emc.py` is the source.
+
 ## Checks run
 
 - `python3 tools/generate_emc.py --check` → `ok: 116 NeoForge ids, 104 Forge ids,
@@ -99,6 +134,6 @@ amethyst_gems 32 (c:gems/amethyst), ghast_tear 4096, echo/eye/varied gem bands.
 - `emc_lint.py` both cells (survey + host + ProjectE jars):
   - 1.21.1: **A = 0**; B = 18 (split-recipe 5 + zero-floor slabs 13, see VERIFY).
   - 1.20.1: **A = 0**; B = 18 (split-recipe and zero-floor slabs).
-- `emc_survey.py --verify-values`: 1.21.1「395 host id 参照中 0 件が不在」、
-  1.20.1「220 host id 参照中 0 件が不在」.
+- `emc_survey.py --verify-values`: 1.21.1「407 host id 参照中 0 件が不在」、
+  1.20.1「233 host id 参照中 0 件が不在」.
 - Server EXPL: see `_docs/VERIFY.md`.
