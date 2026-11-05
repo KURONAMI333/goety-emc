@@ -186,3 +186,21 @@ python3 tools/check_emc_safety.py --inject-tag forge:ingots   # exit 1（混在�
   （1211 `dumpToFile=false` / `usePregenerated=false`、1201 `pregenerate=false`）。
 - jar の SHA-256 は両セルの `mods/` とビルド成果物で一致（上表）。
 - 検証サーバーは停止済み（port 25621 / 25622 の listener なし、java プロセスなし）。
+
+### 2026-11-05 最終 JAR（アイコン込み）での再検証（統括）
+
+- 対象: `emc-for-goety-0.1.0+neoforge-1.21.1.jar` SHA-256 `9ed7921eec00e71f022cb817e1ab6b34cfac98076698e1603904eb1c5e146e71`、
+  `emc-for-goety-0.1.0+forge-1.20.1.jar` SHA-256 `a90da0d0cf89b43efeafed24d98f8291e0a44ade38296c4628515ea895b8fd70`。
+  データは `04721a6` の内容で、前回検証時から値・変換が変わっている（id 107→115、変換 319/280→322/313）。
+- 手順: 複製側 `_work/emc-four-20261105/server-goety-1211`・`-1201` で pregenerated 系を false、
+  `debugLogging=true`、既存 `pregenerated_emc.json` を削除。1.21.1 は stdin へ `reload`→`stop`。
+- 結果: 1.21.1 `Considering file goety_emc:pe_custom_conversions/goety_emc.json`、`Registered 2537 EMC values`。
+  1.20.1 `Registered 2674 EMC values`。`Failed to read conversions` 0、`Failed to convert custom conversion` 0。
+  前回記録（2513 / 2653）からの差 +24 / +21 は上記のデータ変更によるもので、内訳は計測していない。
+- 出た ERROR: `Error mapping recipe goety:marble/marble_craft`（1.21.1）・`goety:empty_focus_craft2`（1.20.1）の
+  `FATAL` 各1件。文面は `Item: goety:totem_of_roots ... Please report this to goety.` で、ホスト側の container item 実装に起因する既知のもの。
+  アドオンの値・変換の読み込みではない。
+- `Could not map any Recipes of Type: goety:ritual` 等は ProjectE がレシピ型から値を導けないという INFO で、エラーではない
+  （その分を明示値で埋めるのが本アドオンの役割）。
+- runClient は実施しない（2026-11-05 本人裁定「EMC は数値だけなので実機確認は要らない」）。
+- 生ログ: `_work/emc-four-20261105/server-goety-1211/verify-run-final.log`・`server-goety-1201/verify-run-final.log`。
