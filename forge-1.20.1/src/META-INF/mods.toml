@@ -8,6 +8,7 @@ version="0.1.0"
 displayName="EMC for Goety"
 authors="KURONAMI"
 displayURL="https://github.com/KURONAMI333/goety-emc"
+logoFile="goety_emc.png"
 description='''
 Adds ProjectE EMC values to Goety's dark arts items, rituals and materials. Everything crafted from them is derived by ProjectE. Requires ProjectE and Goety.
 '''

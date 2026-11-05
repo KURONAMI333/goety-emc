@@ -8,6 +8,7 @@ version="${mod_version}"
 displayName="${mod_name}"
 authors="${mod_authors}"
 displayURL="https://github.com/KURONAMI333/goety-emc"
+logoFile="goety_emc.png"
 description='''
 ${mod_description}
 '''
