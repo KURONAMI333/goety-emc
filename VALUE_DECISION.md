@@ -27,7 +27,7 @@ amethyst_gems 32 (c:gems/amethyst), ghast_tear 4096, echo/eye/varied gem bands.
 
 ## Rules
 
-1. **Write only what the baseline leaves unvalued.** 107 ids on NeoForge 1.21.1 and
+1. **Write only what the baseline leaves unvalued.** 116 ids on NeoForge 1.21.1 and
    104 on Forge 1.20.1 are written as `values.before`. All 60/69 ids that
    `pe_already_valued` reports (chorus woods, log families, leaves, saplings, planks,
    pottery sherds, magic emerald) are left unwritten on both cells. They already carry
@@ -39,8 +39,13 @@ amethyst_gems 32 (c:gems/amethyst), ghast_tear 4096, echo/eye/varied gem bands.
      jar's loot does not include them as PRIM; 4 NF_ONLY ids.
    - Music discs: only on 1.20.1 they classify PRIM, but ProjectE values
      `#minecraft:music_discs` at 2048, so writing 192 was a double definition
-     (emc_lint A). The disc ids were removed entirely on both cells and read as
-     unvalued-but-tag-priced; the tag covers them.
+      (emc_lint A). On 1.21.1 the Goety 3.2.2 host puts the same 9 discs in
+      `#c:music_discs` (not `#minecraft:music_discs`), and PE1.1.0 has no
+      `#c:music_discs` / `#minecraft:music_discs` entry (verified in the
+      ProjectE jar `data/projecte/pe_custom_conversions/defaults.json`
+      2026-11-05), so without a hand value they are left unvalued. The 9
+      `goety:music_disc_*` ids are therefore NF_ONLY at 2048 (the 1.20.1 tag
+      price); see VERIFY.md for the server check.
    - `malefic_helm` (1.20.1 `?`) is a Forge-only seed at 512 (ESTIMATE).
    - Everything else carries the same value on both cells.
 
@@ -57,7 +62,7 @@ amethyst_gems 32 (c:gems/amethyst), ghast_tear 4096, echo/eye/varied gem bands.
    the same output still has its base conversion. Convert rituals that produce
    entities (no item result) are not conversions. The cursed infuser swap
    pairs (dark_robe <-> fancy, etc.) are 1:1 conversions.
-   Counts: 319 conversions on 1.21.1, 280 on 1.20.1.
+   Counts: 319 conversions on 1.21.1, 309 on 1.20.1 (280 + 29 legacy string-result cursed_infuser_recipes; 2 cross-mod results skipped: cobbled_dirt->caverns_and_chasms:rocky_dirt, and its reverse).
 
 4. **Seeds.** `?` items that appear as a conversion ingredient or activation
    (`ectoplasm`, `shadow_essence`, `spirit_fabric`, `unholy_blood`, `void_echo`,
@@ -85,12 +90,12 @@ amethyst_gems 32 (c:gems/amethyst), ghast_tear 4096, echo/eye/varied gem bands.
 
 7. **Double definitions.** No hand-written id coincides with a conversion
    output (asserted in `check()`). Music discs were the one A-finding and
-   were removed (rule 2).
+   were removed on Forge (rule 2).
 
 ## Checks run
 
-- `python3 tools/generate_emc.py --check` → `ok: 107 NeoForge ids, 104 Forge ids,
-  319 NF + 280 Forge conversions`.
+- `python3 tools/generate_emc.py --check` → `ok: 116 NeoForge ids, 104 Forge ids,
+  319 NF + 309 Forge conversions`.
 - `emc_lint.py` both cells (survey + host + ProjectE jars):
   - 1.21.1: **A = 0**; B = 18 (split-recipe 5 + zero-floor slabs 13, see VERIFY).
   - 1.20.1: **A = 0**; B = 18 (split-recipe and zero-floor slabs).

@@ -159,9 +159,20 @@ VALUES = [
     ("plushie_13", 128, None, "apple band (128) ESTIMATE"),
     ("plushie_14", 128, None, "apple band (128) ESTIMATE"),
     ("plushie_15", 128, None, "apple band (128) ESTIMATE"),
-    # Music discs.
-    # Music discs are NOT written: ProjectE already values #minecraft:music_discs
-    # (2048) so any hand value would be a double definition (emc_lint A).
+    # Music discs. 1.20.1 Forge: host adds all 9 to #minecraft:music_discs,
+    # which PE1.0.1 values at 2048, so no hand value (double definition).
+    # 1.21.1 NeoForge: host adds them to #c:music_discs only, and PE1.1.0
+    # has no #minecraft:music_discs / #c:music_discs entry, so they are left
+    # unvalued without a hand value; see VERIFY.md for the 1211-only gap.
+    ("music_disc_apostle", 2048, NF_ONLY, "boss disc drop; 1.21.1 c:music_discs unvalued by PE1.1.0, priced at 1.20.1 tag 2048"),
+    ("music_disc_crone", 2048, NF_ONLY, "boss disc drop; 1.21.1 c:music_discs unvalued by PE1.1.0, priced at 1.20.1 tag 2048"),
+    ("music_disc_enderman", 2048, NF_ONLY, "boss disc drop; 1.21.1 c:music_discs unvalued by PE1.1.0, priced at 1.20.1 tag 2048"),
+    ("music_disc_heresiarch", 2048, NF_ONLY, "boss disc drop; 1.21.1 c:music_discs unvalued by PE1.1.0, priced at 1.20.1 tag 2048"),
+    ("music_disc_keeper", 2048, NF_ONLY, "boss disc drop; 1.21.1 c:music_discs unvalued by PE1.1.0, priced at 1.20.1 tag 2048"),
+    ("music_disc_rm", 2048, NF_ONLY, "boss disc drop; 1.21.1 c:music_discs unvalued by PE1.1.0, priced at 1.20.1 tag 2048"),
+    ("music_disc_skull_lord", 2048, NF_ONLY, "boss disc drop; 1.21.1 c:music_discs unvalued by PE1.1.0, priced at 1.20.1 tag 2048"),
+    ("music_disc_vizier", 2048, NF_ONLY, "boss disc drop; 1.21.1 c:music_discs unvalued by PE1.1.0, priced at 1.20.1 tag 2048"),
+    ("music_disc_wither_necromancer", 2048, NF_ONLY, "boss disc drop; 1.21.1 c:music_discs unvalued by PE1.1.0, priced at 1.20.1 tag 2048"),
     # '?' seeds: items that appear as an INFUSE ingredient or activation.
     # First-pass coarse values; every number here is an estimate.
     ("ectoplasm", 256, None, "core ritual reagent ESTIMATE"),
@@ -229,10 +240,18 @@ def load_conversions(jar: str, prefix: str) -> tuple[list[dict], list[str]]:
             if doc.get("type") not in INFUSE_TYPES:
                 continue
             res = doc.get("result")
-            if not res or not isinstance(res, dict):
+            if not res:
                 continue
-            out_id = res.get("id") or res.get("item")
-            if not out_id:
+            if isinstance(res, str):
+                # Forge 1.20.1 cursed_infuser legacy form: "result": "goety:xxx".
+                out_id = res
+                count = 1
+            elif isinstance(res, dict):
+                out_id = res.get("id") or res.get("item")
+                if not out_id:
+                    continue
+                count = res.get("count", 1)
+            else:
                 continue
             suffix = out_id.split(":", 1)[-1] if ":" in out_id else out_id
             if out_id.startswith("minecraft:") or suffix in GEAR or suffix == "jade_ore":
@@ -243,7 +262,6 @@ def load_conversions(jar: str, prefix: str) -> tuple[list[dict], list[str]]:
                 # from a data-only add-on, and the id does not exist in the
                 # host jar for verify-values purposes.
                 continue
-            count = res.get("count", 1)
             ings: list[tuple] = []  # (kind, id, amount)
             raw = doc.get("ingredients", [])
             if isinstance(raw, dict):

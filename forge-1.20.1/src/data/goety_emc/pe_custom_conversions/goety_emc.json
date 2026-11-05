@@ -213,6 +213,13 @@
           }
         },
         {
+          "output": "goety:awakened_emerald_block",
+          "count": 1,
+          "ingredients": {
+            "minecraft:emerald_block": 1
+          }
+        },
+        {
           "output": "goety:banish_focus",
           "count": 1,
           "ingredients": {
@@ -402,11 +409,39 @@
           }
         },
         {
+          "output": "goety:corpse_blossom",
+          "count": 1,
+          "ingredients": {
+            "minecraft:spore_blossom": 1
+          }
+        },
+        {
           "output": "goety:corruption_focus",
           "count": 1,
           "ingredients": {
             "goety:ectoplasm": 3,
             "goety:night_beacon": 1
+          }
+        },
+        {
+          "output": "goety:crypt_stone",
+          "count": 1,
+          "ingredients": {
+            "#forge:obsidian": 1
+          }
+        },
+        {
+          "output": "goety:cursed_ingot",
+          "count": 1,
+          "ingredients": {
+            "#forge:ingots/iron": 1
+          }
+        },
+        {
+          "output": "goety:cursed_metal_block",
+          "count": 1,
+          "ingredients": {
+            "#forge:storage_blocks/iron": 1
           }
         },
         {
@@ -451,6 +486,20 @@
           }
         },
         {
+          "output": "goety:dark_robe",
+          "count": 1,
+          "ingredients": {
+            "goety:dark_robe_fancy": 1
+          }
+        },
+        {
+          "output": "goety:dark_robe_fancy",
+          "count": 1,
+          "ingredients": {
+            "goety:dark_robe": 1
+          }
+        },
+        {
           "output": "goety:dark_scythe",
           "count": 1,
           "ingredients": {
@@ -489,6 +538,13 @@
             "#forge:storage_blocks/copper": 4,
             "#forge:storage_blocks/jade": 1,
             "#forge:storage_blocks/redstone": 1
+          }
+        },
+        {
+          "output": "goety:empty_focus",
+          "count": 1,
+          "ingredients": {
+            "#forge:gems/amethyst": 1
           }
         },
         {
@@ -651,6 +707,20 @@
             "goety:chill_fabric": 4,
             "goety:magic_fabric": 1,
             "#forge:leather": 2
+          }
+        },
+        {
+          "output": "goety:frost_robe",
+          "count": 1,
+          "ingredients": {
+            "goety:frost_robe_cryo": 1
+          }
+        },
+        {
+          "output": "goety:frost_robe_cryo",
+          "count": 1,
+          "ingredients": {
+            "goety:frost_robe": 1
           }
         },
         {
@@ -836,6 +906,13 @@
           }
         },
         {
+          "output": "goety:haunted_sapling",
+          "count": 1,
+          "ingredients": {
+            "#minecraft:saplings": 1
+          }
+        },
+        {
           "output": "goety:heart_of_the_night",
           "count": 1,
           "ingredients": {
@@ -920,6 +997,20 @@
             "#forge:ender_pearls": 1,
             "#forge:gems/lapis": 2,
             "#forge:glass": 2
+          }
+        },
+        {
+          "output": "goety:illusion_robe",
+          "count": 1,
+          "ingredients": {
+            "goety:illusion_robe_mirror": 1
+          }
+        },
+        {
+          "output": "goety:illusion_robe_mirror",
+          "count": 1,
+          "ingredients": {
+            "goety:illusion_robe": 1
           }
         },
         {
@@ -1810,6 +1901,13 @@
           }
         },
         {
+          "output": "goety:magic_emerald",
+          "count": 1,
+          "ingredients": {
+            "minecraft:emerald": 1
+          }
+        },
+        {
           "output": "goety:magma_bomb_focus",
           "count": 1,
           "ingredients": {
@@ -1817,6 +1915,13 @@
             "minecraft:piston": 1,
             "minecraft:tnt": 1,
             "#minecraft:coals": 1
+          }
+        },
+        {
+          "output": "goety:marble",
+          "count": 1,
+          "ingredients": {
+            "minecraft:calcite": 1
           }
         },
         {
@@ -1979,6 +2084,20 @@
             "#forge:ingots/netherite": 1,
             "#forge:leather": 1,
             "#minecraft:wart_blocks": 2
+          }
+        },
+        {
+          "output": "goety:nether_robe",
+          "count": 1,
+          "ingredients": {
+            "goety:nether_robe_warped": 1
+          }
+        },
+        {
+          "output": "goety:nether_robe_warped",
+          "count": 1,
+          "ingredients": {
+            "goety:nether_robe": 1
           }
         },
         {
@@ -2375,6 +2494,13 @@
           }
         },
         {
+          "output": "goety:savage_tooth",
+          "count": 1,
+          "ingredients": {
+            "minecraft:bone_block": 1
+          }
+        },
+        {
           "output": "goety:sculk_grower",
           "count": 1,
           "ingredients": {
@@ -2430,6 +2556,13 @@
           }
         },
         {
+          "output": "goety:shade_stone",
+          "count": 1,
+          "ingredients": {
+            "#forge:stone": 1
+          }
+        },
+        {
           "output": "goety:shockwave_focus",
           "count": 1,
           "ingredients": {
@@ -2449,6 +2582,13 @@
             "goety:tall_skull": 1,
             "minecraft:sculk_sensor": 1,
             "minecraft:sculk_shrieker": 1
+          }
+        },
+        {
+          "output": "goety:siltstone",
+          "count": 1,
+          "ingredients": {
+            "#forge:sandstone": 1
           }
         },
         {
@@ -2553,6 +2693,13 @@
             "minecraft:nether_star": 1,
             "#forge:gems/lapis": 1,
             "#forge:string": 2
+          }
+        },
+        {
+          "output": "goety:steep_wood",
+          "count": 1,
+          "ingredients": {
+            "#goety:steepable_wood": 1
           }
         },
         {
@@ -2774,8 +2921,22 @@
           "output": "goety:unholy_hat",
           "count": 1,
           "ingredients": {
+            "goety:unholy_hat_halo": 1
+          }
+        },
+        {
+          "output": "goety:unholy_hat",
+          "count": 1,
+          "ingredients": {
             "goety:nether_crown": 1,
             "goety:unholy_fabric": 3
+          }
+        },
+        {
+          "output": "goety:unholy_hat_halo",
+          "count": 1,
+          "ingredients": {
+            "goety:unholy_hat": 1
           }
         },
         {
@@ -2865,12 +3026,26 @@
           "output": "goety:warlock_robe",
           "count": 1,
           "ingredients": {
+            "goety:warlock_robe_dark": 1
+          }
+        },
+        {
+          "output": "goety:warlock_robe",
+          "count": 1,
+          "ingredients": {
             "goety:mystic_core": 1,
             "goety:occult_fabric": 4,
             "goety:warlock_sash": 1,
             "minecraft:crimson_fungus": 1,
             "minecraft:crying_obsidian": 1,
             "minecraft:warped_fungus": 1
+          }
+        },
+        {
+          "output": "goety:warlock_robe_dark",
+          "count": 1,
+          "ingredients": {
+            "goety:warlock_robe": 1
           }
         },
         {
@@ -3009,6 +3184,27 @@
           }
         },
         {
+          "output": "goety:witch_hat",
+          "count": 1,
+          "ingredients": {
+            "goety:witch_hat_hedge": 1
+          }
+        },
+        {
+          "output": "goety:witch_hat_hedge",
+          "count": 1,
+          "ingredients": {
+            "goety:witch_hat": 1
+          }
+        },
+        {
+          "output": "goety:witch_robe",
+          "count": 1,
+          "ingredients": {
+            "goety:witch_robe_hedge": 1
+          }
+        },
+        {
           "output": "goety:witch_robe",
           "count": 1,
           "ingredients": {
@@ -3018,6 +3214,13 @@
             "minecraft:brewing_stand": 1,
             "#forge:rods/wooden": 1,
             "#forge:slimeballs": 1
+          }
+        },
+        {
+          "output": "goety:witch_robe_hedge",
+          "count": 1,
+          "ingredients": {
+            "goety:witch_robe": 1
           }
         },
         {

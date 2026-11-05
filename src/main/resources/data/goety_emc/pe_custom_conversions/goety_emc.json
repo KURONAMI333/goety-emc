@@ -459,6 +459,51 @@
       },
       {
         "type": "projecte:item",
+        "emc_value": 2048,
+        "id": "goety:music_disc_apostle"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 2048,
+        "id": "goety:music_disc_crone"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 2048,
+        "id": "goety:music_disc_enderman"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 2048,
+        "id": "goety:music_disc_heresiarch"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 2048,
+        "id": "goety:music_disc_keeper"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 2048,
+        "id": "goety:music_disc_rm"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 2048,
+        "id": "goety:music_disc_skull_lord"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 2048,
+        "id": "goety:music_disc_vizier"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 2048,
+        "id": "goety:music_disc_wither_necromancer"
+      },
+      {
+        "type": "projecte:item",
         "emc_value": 256,
         "id": "goety:ectoplasm"
       },
